@@ -230,7 +230,12 @@ def browser_flow(url,out=None):
             f.locator('.saved-notice, #error:not(:empty)').first.wait_for()
             assert f.locator('.saved-notice').is_visible(),(errors,f.locator('#error').inner_text())
         def reload(p,f):
+            # An open review changes the heading. Only its owning module should return.
+            module=f.locator('header strong').get_attribute('data-module')
             p.reload()
+            expect(f.locator('header strong')).to_have_text(module)
+            expect(f.locator('#pop')).to_be_hidden()
+            click(f,'go:dashboard')
             f.locator('.hero').wait_for()
         def head_review(hp,h,decision,note):
             reload(hp,h)

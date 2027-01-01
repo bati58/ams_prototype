@@ -19,6 +19,13 @@ def act(f, key):
     f.locator('[data-act="'+key+'"]:visible').first.click()
 
 
+def logout(page, f):
+    act(f,'identity')
+    page.click('[data-account=logout]')
+    page.click('[data-account=confirm]')
+    page.locator('#user-id').wait_for()
+
+
 def run(browser):
     p = browser.new_page(offline=True)
     p.goto(URL)
@@ -41,11 +48,14 @@ def run(browser):
     act(f,'commit')
     f.locator('.saved-notice').wait_for()
     p.reload()
-    f = login(p,'S01')
     f.locator('.hero').wait_for()
+    expect(f.locator('#identity')).to_contain_text('S01')
     db = p.evaluate('k=>JSON.parse(localStorage.getItem(k))',KEY)
     assert len(db['academic']['rows'])==len(db['academic']['events'])==1
     print('PASS Failed save preserved original, retry survived reload exactly once')
+    logout(p,f)
+    f=login(p,'R01')
+    f.locator('.hero').wait_for()
     for raw in ['{broken','', '{"version":"x"}', *[
         p.evaluate("""([k,field])=>{const d=JSON.parse(localStorage.getItem(k));
           if(field==='academic')d.academic.events=[{}];else d[field]=[{}];return JSON.stringify(d)}""",[KEY,key])
@@ -54,7 +64,7 @@ def run(browser):
           localStorage.setItem('astu.ams.offline.v1.example','preserve');
           localStorage.setItem('astu.ams.offline.eval.sample.R01','[]')}""",[KEY,raw])
         p.reload()
-        f=login(p,'R01')
+        expect(f.locator('#identity')).to_contain_text('R01')
         expect(f.locator('.problem-panel')).to_contain_text('damaged')
         with p.expect_download() as dl:
             act(f,'export-damaged')
@@ -69,6 +79,7 @@ def run(browser):
           localStorage.getItem('astu.ams.offline.v1.example')==='preserve' &&
           localStorage.getItem('astu.ams.offline.eval.sample.R01')==='[]'""",KEY)
     print('PASS Damaged samples exported verbatim, cancel preserved them and reset was isolated')
+    logout(p,f)
     p.reload()
     p.evaluate("""k=>{const read=Storage.prototype.getItem;
         Storage.prototype.getItem=function(name){if(name===k)throw Error('Denied');return read.call(this,name)}
@@ -87,6 +98,14 @@ def run(browser):
     act(f,'go:support')
     f.locator('#support-page [data-support=create]').wait_for()
     expect(p.locator('#session-only')).to_be_visible()
+    p.close()
+    p=browser.new_page(offline=True)
+    p.add_init_script("Object.defineProperty(window,'sessionStorage',{get(){throw Error('Blocked')}})")
+    p.goto(URL)
+    f=login(p,'S01')
+    f.locator('.hero').wait_for()
+    p.reload()
+    expect(p.locator('#user-id')).to_be_visible()
     p.close()
     print('PASS Read errors and temporary sessions remain distinct')
 

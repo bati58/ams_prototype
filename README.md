@@ -29,6 +29,14 @@ In **AMS-Standalone.html**, the Administrator manages fictional accounts in this
 
 These editions have separate data. The HTML demo simulates identity and can be inspected or changed by anyone with the file. Use the Python application for server-side role enforcement. Keep the same browser, filename and location during the standalone rehearsal. If browser storage is unavailable, leave the tab open while changing users. Private browsing and file storage policies can clear sample data.
 
+### Refresh and sign out
+
+Refresh the same tab to return to your module and selected sample. AMS reloads saved records. Save unfinished forms before refreshing. A fresh tab opens the sign-in page. On Windows, tabs share the server cookie, so signing in again can end the earlier session.
+
+After 28 minutes without activity, select **Stay signed in** to continue or **Log out** to finish. AMS signs you out after 30 idle minutes. Refreshing the warning does not restart the clock. Use **Log out** before leaving a shared computer.
+
+Restoring a session requires browser tab storage. Standalone also needs access to its saved account directory. If the browser blocks storage, sign in again after refreshing. The tab stores a reference to the account and its version, activity time and navigation state. Windows checks the active server session before reopening a module.
+
 The launcher uses Python 3.10+ and pip, prefers port 8080 and selects another free port if needed. Leave the console open. If no browser opens, copy the printed address into a browser. Stop with Ctrl+C. Manual start from this folder also works on macOS and Linux.
 
 ```text
@@ -221,6 +229,7 @@ python verify.py
 python test_layout.py
 python test_conflicts.py
 python test_storage.py
+python test_sessions.py
 python test_offline_staff.py
 python test_migration.py
 python test_management.py

@@ -109,6 +109,14 @@ dialog.menu{inset:var(--menu-y,74px) var(--menu-x,22px) auto auto;width:min(286p
 .menu .muted{padding:8px 10px}
 .menu-actions{display:flex;gap:8px;padding:8px}
 .menu-actions button{flex:1}
+#idle-warning{padding:26px}
+#idle-warning::backdrop{background:#06132680}
+#idle-title{font-size:21px;letter-spacing:-.03em}
+#idle-message{margin:8px 0 22px;color:var(--muted);line-height:1.65}
+#idle-time{color:var(--text);font-variant-numeric:tabular-nums}
+#idle-error:not(:empty){margin-bottom:16px;color:var(--bad);font-size:14px}
+.idle-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+@media(max-width:370px){#idle-warning{padding:20px}.idle-actions button{width:100%}}
 #notify{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);border-radius:10px;padding:12px 18px;background:#0c6b56;color:#fff;max-width:92vw;box-shadow:0 6px 22px #02123030}#notify:empty{display:none}
 
 #notify:not(:empty){z-index:10}

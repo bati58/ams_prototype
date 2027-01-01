@@ -151,6 +151,7 @@ test_migration.py
 test_offline_staff.py
 test_portal.py
 test_security.py
+test_sessions.py
 test_storage.py
 tests/component-states.test.cjs
 tests/contract.test.cjs
@@ -180,6 +181,7 @@ web/offline-staff.js
 web/portal-ui.js
 web/saves.js
 web/server.js
+web/session.js
 web/signin.js
 workspace.js
 registry.py

@@ -79,8 +79,9 @@
     el(id).setAttribute('aria-invalid','true');
     el(id).focus();
   }
+  /* SESSION */
   /* AUTH */
-  function enter(id){
+  function enter(id,last=null){
     el('signin').reset();showPassword(false);
     user=id;
     el('entry').hidden=true;
@@ -105,8 +106,10 @@
     };
     document.body.appendChild(frame);
     const requested=offline?'index.html':location.pathname.split('/').at(-1);
-    const last=restorePage(id);
-    open(last?.page||(requested==='support.html'?requested:'index.html'),last?.query||'');
+    startActivity(last);
+    if(!tab)return;
+    const {page,dataset,section}=tab;
+    open(requested==='support.html'&&!last?'support.html':'index.html',new URLSearchParams({page,dataset,section}));
     syncAccountPage();
     status();
   };
@@ -122,7 +125,6 @@
     window.amsPortable.page=name;
     window.amsPortable.search=q.toString();
     document.title=currentProfile().role+' portal'+' · AMS';
-    rememberPage(name,q);
     frame.srcdoc=documents[name].replaceAll('assets/astu-emblem.png',emblem);
   }
   function close(){

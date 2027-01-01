@@ -56,6 +56,7 @@ def render(offline=True):
     transport=(text('policy.js')+'\n'+text('web/offline.js')+'\n'+text('web/offline-staff.js') if offline else text('web/server.js'))
     script='const offline='+json.dumps(offline)+';\nconst documents='+json.dumps(views).replace('<','\\u003c')+';\n'
     script+=text('web/account.js').replace('/* TRANSPORT */',transport).replace('/* AUTH */',text('web/signin.js'))
+    script=script.replace('/* SESSION */',text('web/session.js'))
     script=script.replace('/* ACCOUNT_PAGES */',text('web/account-pages.js'))
     if '</script' in script.lower():
         raise ValueError('Unexpected script terminator')

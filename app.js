@@ -51,9 +51,6 @@ const practiceRegistration=()=>offline&&mode==='term'&&role()==='Student';
 const pagesForRole=()=>({...nav[role()],...(hasRegistry()?registryMenus[role()]:
   practiceRegistration()?{adddrop:registryMenus.Student.adddrop}:{}),inbox,support:SupportUI.page});
 /* REGISTRY */
-function rememberDataset(){
- parent.amsPortable.rememberPage('index.html',new URLSearchParams({dataset:dataset()}));
-}
 window.addEventListener('ams-refresh',()=>{
  if(working)return;
  PortalUI.leaveAccount();
@@ -118,7 +115,8 @@ function readPanel(){
 }
 const spinner=()=>'<span class="spinner" aria-hidden="true"></span>';
 
-page=query.get('page')==='support'?'support':startPage();
+page=Object.hasOwn(pagesForRole(),query.get('page'))?query.get('page'):startPage();
+if(page==='setup'&&Object.hasOwn(setupLabels,query.get('section')))filter=query.get('section');
 collapsed=parent.amsPortable.prefs().compact;
 document.documentElement.dataset.theme=parent.amsPortable.prefs().theme;
 function flash(text,tone='green') {
@@ -204,6 +202,7 @@ function pageBody(v){
 }
 function render(){
   if(!Object.hasOwn(pagesForRole(),page))page='dashboard';
+  parent.amsPortable.rememberPage(page,dataset(),page==='setup'?filter:'');
   const roleName=role(), v=readState?null:view(), title=pagesForRole()[page][1];
   const content=`
     ${!persistent?'<div class="note amber">Your browser cannot save preferences between visits.</div>':''}
@@ -689,7 +688,7 @@ function act(a,b,c){
   case 'reload-review':render();review(b);break;
   case 'refresh':refreshView(true);break;
   case 'dataset':demoData();break;
-  case 'mode':mode=b;rememberDataset();reloadDataset();break;
+  case 'mode':mode=b;reloadDataset();break;
   case 'export-damaged':exportDamaged();break;
   case 'reset':reset();break;
   case 'reset-confirm':resetSample();break;

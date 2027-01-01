@@ -290,12 +290,39 @@ function refreshDemoActors(){
   actors=shortcutIds.map(id=>accounts[id]).filter(p=>p.active);
   showShortcuts();
 }
-function initialize(){
+// Only an opaque change marker is copied to the tab, never the password or its digest.
+function passwordVersion(id){
+  const raw=readRaw('credential.'+id);
+  if(!raw)return '';
+  try{return JSON.parse(raw).version||'legacy'}catch{return 'invalid'}
+}
+function verifySession(){
+  if(!user)return;
+  try{activeOfflineAccount(readDirectory())}
+  catch{leave('Account changed or unavailable. Sign in again.')}
+}
+function initialize(last){
   document.querySelector('label[for="user-id"]').textContent='Account ID or email';
   el('user-id').placeholder='Enter your account ID or email';
   el('user-id').maxLength=160;
   refreshDemoActors();
   setupMode(false);
+  window.addEventListener('storage',event=>{
+    if(!event.key||event.key===ns+'directory'||event.key===ns+'credential.'+user){
+      if(user)verifySession();
+      else refreshDemoActors();
+    }
+  });
+  if(!last||!store)return;
+  try{
+    const profile=readDirectory().accounts[last.actor];
+    if(profile?.active&&profile.revision===last.revision&&passwordVersion(profile.id)===last.passwordVersion){
+      serverProfile=profile;
+      enter(profile.id,last);
+      return;
+    }
+  }catch{}
+  el('hint').textContent='Account changed or unavailable. Sign in again.';
 }
 // The five public practice shortcuts stay independent of manual sign-in.
 function authenticateActor(id){
@@ -304,8 +331,9 @@ function authenticateActor(id){
   serverProfile=profile;
   enter(id);
 }
-function endActivity(){}
-function attachActivity(){}
+function stopTransport(){}
+function expireSession(){}
+function keepSession(){verifySession()}
 function signOut(){leave()}
 async function passwordDigest(password,salt){
   requireValue(globalThis.crypto?.subtle,400,'This browser cannot change offline passwords. Open the file in a current browser.');
@@ -334,6 +362,6 @@ function updatePassword(old,password){
     const digest=await passwordDigest(password,salt);
     requireValue(user===id,403,'Account changed. Sign in again.');
     activeOfflineAccount(readDirectory());
-    save('credential.'+id,{salt,digest});
+    save('credential.'+id,{salt,digest,version:uid()});
   });
 }

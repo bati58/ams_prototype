@@ -3,7 +3,9 @@
 'use strict';
 const {esc,icon,pill,square,button,link,empty,panel}=PortalUI;
 const shell=parent.amsPortable;
+const route=new URLSearchParams(shell.search);
 const me=shell.who(), admin=me.role==='Administrator';
+let supportDataset=admin&&route.get('dataset')==='example'?'example':'sample';
 const $=id=>document.getElementById(id);
 const root=$('shell'),actionPage=PortalUI.actionPage;
 const pages={
@@ -40,6 +42,7 @@ function sidebar(){
   return PortalUI.sidebar(pages,groups,page,{requests:count,approvals},utilities);
 }
 function render(){
+  shell.rememberPage(page,page==='support'?supportDataset:'sample');
   const content=loadError?panel('Records unavailable','',empty('CircleAlert','Could not refresh records',esc(loadError),link('refresh','Try again'))):
     !data?'<div class="opening" role="status">Loading records…</div>':page==='dashboard'?dashboard():page==='requests'?registrations():page==='approvals'?approvalPage():page==='support'?SupportUI.opening:ReportUI.supports(page)?ReportUI.opening(page):listPage();
   PortalUI.frame({shell:root,roleName:me.role,title:pages[page][1],menu:sidebar(),
@@ -48,7 +51,10 @@ function render(){
     portrait:avatar(me),content,disabled:!data||!!loadError});
   if(data&&!loadError){
     ReportUI.mount(page,data);
-    if(page==='support')SupportUI.mount('sample',data);
+    if(page==='support')SupportUI.mount(supportDataset,data,dataset=>{
+      supportDataset=dataset;
+      shell.rememberPage('support',dataset);
+    });
   }
   if($('search')){
     $('search').value=query;
@@ -483,7 +489,7 @@ window.addEventListener('popstate',e=>{
   if(pending)return;
   requestClose(()=>{if(e.state?.page)go(e.state.page,'',e.state)});
 });
-if(new URLSearchParams(shell.search).get('page')==='support')page='support';
+if(Object.hasOwn(pages,route.get('page')))page=route.get('page');
 remember();
 render();
 refresh();

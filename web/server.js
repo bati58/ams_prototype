@@ -1,5 +1,5 @@
 // All durable decisions are checked by the local Python service.
-let csrf='', idleTimer, lastActive=0, lastTouch=0;
+let csrf='', heartbeat, lastTouch=0;
 const bus=typeof BroadcastChannel==='function'?new BroadcastChannel('ams.auth.'+location.port):null;
 if(bus)bus.onmessage=()=>{
   if(user)leave('Your session changed in another tab. Sign in to continue.');
@@ -24,10 +24,13 @@ const api=async(path,options)=>{
   if(result.ok)lastTouch=Date.now();
   return result;
 };
-function endActivity(){
-  clearInterval(idleTimer);
+function stopTransport(){
+  clearInterval(heartbeat);
   csrf='';
-  try{sessionStorage.removeItem(ns+'page')}catch{}
+}
+function expireSession(){
+  // Clear the local portal immediately even if the service is unreachable.
+  post('logout').then(()=>bus?.postMessage('ended')).catch(()=>{});
 }
 async function verifySession(){
   const key=csrf;
@@ -40,35 +43,32 @@ async function verifySession(){
     }
   }catch{if(user)notify('Server unavailable. Check your local connection.')}
 }
-function activity(){lastActive=Date.now()}
-function attachActivity(doc){
-  for(const evt of ['keydown','pointerdown','input','wheel'])doc.addEventListener(evt,activity,{capture:true,passive:true});
+async function keepSession(){
+  const key=csrf;
+  await post('active');
+  if(csrf===key)lastTouch=Date.now();
 }
-attachActivity(document);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')verifySession()});
-function accepted(reply){
+function accepted(reply,last=null){
   serverProfile=reply.profile;
   csrf=reply.csrf;
-  lastTouch=lastActive=Date.now()-(1800-reply.idleSeconds)*1000;
-  idleTimer=setInterval(async()=>{
-    if(!user)return;
-    if(Date.now()-lastActive>=1800000){
-      await verifySession();
-      if(user)leave('This tab was idle for 30 minutes. Sign in again.');
-      return;
-    }
-    if(lastActive>lastTouch&&Date.now()-lastTouch>30000){
-      try{await post('active');lastTouch=Date.now()}
-      catch(e){if(e.status===401||e.status===403)leave('Session ended. Sign in again.')}
+  lastTouch=Date.now()-idleLimit+reply.idleSeconds*1000;
+  if(last)last.activeAt=Math.min(last.activeAt,lastTouch);
+  enter(reply.actor,last);
+  if(!tab)return;
+  heartbeat=setInterval(async()=>{
+    const current=tab;
+    if(!current)return;
+    if(!idleDialog.open&&current.activeAt>lastTouch&&Date.now()-lastTouch>30000){
+      try{await keepSession()}
+      catch(e){if(current===tab&&(e.status===401||e.status===403))leave('Session ended. Sign in again.')}
     }else if(document.visibilityState==='visible'){
       await verifySession();
     }
   },10000);
-  enter(reply.actor);
 }
 // A link can also be pasted over the current portal's URL.
 window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#reset='))location.reload()});
-async function initialize(){
+async function initialize(last){
   const response=await fetch('/session',{cache:'no-store'});
   if(!response.ok)throw Error('Cannot read session.');
   const session=await response.json();
@@ -80,7 +80,9 @@ async function initialize(){
     setupMode(true);
   }else{
     setupMode(session.setup&&!session.upgrade,session.upgrade);
-    if(session.actor)accepted(session);
+    if(session.actor&&session.actor===last?.actor&&session.profile.revision===last.revision){
+      accepted(session,last);
+    }
   }
 }
 async function authenticateActor(id){
@@ -119,17 +121,21 @@ async function authenticate(id,password){
   accepted(result);
 }
 async function signOut(){
-  const confirm=panel.querySelector('[data-account="confirm"]');
+  const current=tab;
+  const confirm=idleDialog.open?exitButton:panel.querySelector('[data-account="confirm"]');
   confirm.disabled=true;
+  stayButton.disabled=true;
   try{
     await post('logout');
+    if(current!==tab)return;
     bus?.postMessage('ended');
     leave();
   }catch(e){
+    if(current!==tab)return;
     if(e.status===401||e.status===403)return leave('Your session has ended.');
-    const note=panel.querySelector('.muted');
+    const note=idleDialog.open?el('idle-error'):panel.querySelector('.muted');
     if(note)note.textContent='Could not confirm logout. Check the server and retry.';
-    confirm.disabled=false;
+    stayButton.disabled=confirm.disabled=false;
   }
 }
 async function updatePassword(old,password){

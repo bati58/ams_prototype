@@ -93,7 +93,7 @@ function editor(client,row){
     }
   };
 }
-function mount(dataset,state){
+function mount(dataset,state,onDatasetChange){
   const root=document.getElementById('support-page');
   const content=root.querySelector('.report-content'),message=root.querySelector('.report-status');
   if(!context||context.state!==state)context={dataset,state,offset:0,query:''};
@@ -144,6 +144,7 @@ function mount(dataset,state){
   root.addEventListener('change',e=>{
     if(e.target.id!=='support-source'||busy)return;
     context.dataset=e.target.value;
+    onDatasetChange?.(context.dataset);
     context.offset=0;
     context.query='';
     load();

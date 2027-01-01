@@ -1,18 +1,4 @@
 let settingUp=false,submitting=false;
-function rememberPage(page,params){
-  if(offline||!user)return;
-  try{
-    sessionStorage.setItem(ns+'page',JSON.stringify({page,actor:user,query:'dataset='+(params.get('dataset')==='example'?'example':'sample')}));
-  }catch{}
-}
-function restorePage(id){
-  if(offline)return null;
-  try{
-    const last=JSON.parse(sessionStorage.getItem(ns+'page'));
-    if(last?.actor===id&&['index.html','support.html'].includes(last.page))return last;
-  }catch{}
-  return null;
-}
 const submitLabel=()=>resetToken?'Save password':upgrading?'Add staff accounts':settingUp?'Create local accounts':'Sign in';
 const shortcuts=el('shortcut-list');
 let actors=[];
@@ -122,7 +108,14 @@ async function submitLogin(actorId){
   }
 }
 async function boot(){
-  try{await initialize();el('loading').hidden=true}
+  try{
+    await initialize(readTab());
+    if(!user){
+      clearTab();
+      clearAccountPage();
+    }
+    el('loading').hidden=true;
+  }
   catch{
     el('loading').innerHTML='Could not open the local service. <button type="button" class="secondary">Retry</button>';
     el('loading').querySelector('button').onclick=boot;

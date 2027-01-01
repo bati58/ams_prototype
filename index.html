@@ -47,6 +47,15 @@
   </section>
 </main>
 <dialog id="account" aria-labelledby="panel-title"></dialog>
+<dialog id="idle-warning" role="alertdialog" aria-labelledby="idle-title" aria-describedby="idle-message">
+  <h2 id="idle-title">Still using AMS?</h2>
+  <p id="idle-message">You’ll be signed out in <strong id="idle-time" role="timer"></strong> due to inactivity. Stay signed in to keep working.</p>
+  <p id="idle-error" role="alert"></p>
+  <div class="idle-actions">
+    <button type="button" class="secondary" id="idle-logout">Log out</button>
+    <button type="button" class="primary" id="idle-stay" autofocus>Stay signed in</button>
+  </div>
+</dialog>
 <div role="status" id="notify"></div>
 <!-- AMS_ENTRY -->
 </body></html>

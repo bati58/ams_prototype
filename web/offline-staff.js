@@ -39,7 +39,8 @@ function readDirectory(){
 
 function activeOfflineAccount(directory){
   const p=directory.accounts[user];
-  requireValue(p?.active&&(!serverProfile||p.revision===serverProfile.revision),403,
+  requireValue(p?.active&&(!serverProfile||p.revision===serverProfile.revision&&
+    tab?.actor===user&&tab.passwordVersion===passwordVersion(user)),403,
     'This account changed. Log out and sign in again.');
   return p;
 }
@@ -70,7 +71,11 @@ function accountRequest(directory,msg){
     events.unshift({seq:(events[0]?.seq||0)+1,time:now(),actor:user,target:id,action,details});
     events.length=Math.min(events.length,100);
     save('directory',directory);
-    if(id===user)Object.assign(serverProfile,next);
+    if(id===user){
+      Object.assign(serverProfile,next);
+      tab.revision=next.revision;
+      saveTab();
+    }
   }
   return {accounts:Object.values(accounts).sort((a,b)=>a.id.localeCompare(b.id)),roles:offlineRoles,
     departments:AMS_SEED.departments,events};
