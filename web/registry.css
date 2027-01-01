@@ -1,0 +1,83 @@
+/* Registrar setup and academic records share the portal's normal content flow. */
+.reg-head,.reg-controls,.reg-tabs,.reg-line,.reg-event summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.reg-head,.reg-line,.reg-event summary{justify-content:space-between}
+.reg-head p,.reg-intro,.reg-help,:is(#registry-form,#score-form) small{color:var(--sub);font-size:14px}
+.reg-controls{gap:8px}
+.reg-tabs{gap:4px;padding:5px;background:var(--paper);border-radius:14px;border:1px solid var(--line)}
+.reg-tab{flex:1;white-space:nowrap;min-height:44px;color:var(--sub);font-size:14px;font-weight:600;padding:10px 15px}
+.reg-tab:hover,.reg-tab[aria-pressed=true]{background:var(--soft);color:var(--link)}
+.reg-panel,.reg-event,:is(#registry-form,#score-form){min-width:0;overflow-wrap:anywhere}
+.reg-panel .panel-head{flex-wrap:wrap}
+.reg-line,.reg-intro,.reg-search{padding:17px 24px}
+.reg-line{border-top:1px solid var(--line);gap:16px}
+.reg-line .name-block{flex:1 1 290px;min-width:0}
+.reg-line .name-block>div{min-width:0}
+.reg-line h3,.record-page .reg-line h3{margin:0;font-size:15px}
+.reg-line small,.reg-event small,:is(#registry-form,#score-form) small{display:block;margin-top:4px;font-size:13px;color:var(--sub)}
+.reg-search .search-field{max-width:470px}
+.reg-search input{width:100%;min-width:0}
+.reg-line[hidden],#no-students[hidden]{display:none}
+.reg-info{margin:0;padding:12px 0}
+.reg-info .pair{padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline;justify-content:space-between}
+.reg-panel .reg-info{padding-inline:24px}
+.reg-info .pair:last-child{border-bottom:none}
+.reg-info dt{color:var(--sub)}
+.reg-info dd{margin:0;font-weight:600;text-align:right}
+.reg-event{padding:16px 0;border-bottom:1px solid var(--line)}
+.reg-event summary{cursor:pointer}
+.reg-event summary:after{content:"+";font-size:18px;color:var(--link)}
+.reg-event[open] summary:after{content:"−"}
+.reg-event summary small{margin-left:auto}
+:is(#registry-form,#score-form){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px;margin:0}
+:is(#registry-form,#score-form) label{font-size:14px;font-weight:600;min-width:0;display:block}
+:is(#registry-form,#score-form) :is(input,select,textarea){display:block;box-sizing:border-box;width:100%;min-width:0;margin-top:7px;min-height:46px;font:inherit;font-weight:450;font-size:15px;padding:10px 12px;border-radius:10px;color:var(--ink);background:var(--bg);border:1px solid var(--line)}
+:is(#registry-form,#score-form) :is(input,select,textarea):focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+:is(#registry-form,#score-form) [readonly]{color:var(--sub)}
+:is(#registry-form,#score-form) .note,.reg-wide{grid-column:1/-1}
+.reg-help{margin:0 0 21px;max-width:80ch}
+.reg-errors li{padding-block:8px}
+.class-meter{display:block;max-width:104px;height:9px;accent-color:var(--action)}
+@media(max-width:740px){
+ :is(#registry-form,#score-form){grid-template-columns:minmax(0,1fr);gap:15px}
+ :is(#registry-form,#score-form) :is(input,select,textarea){font-size:16px}
+ .reg-tab{font-size:13px;padding:8px 10px;flex-basis:40%}
+ .reg-line,.reg-intro,.reg-search,.reg-panel .reg-info{padding:14px 16px}
+ .reg-controls{gap:7px}
+ .reg-controls .btn,.reg-panel .panel-head .btn{font-size:13px;padding-inline:12px}
+ .reg-info .pair{flex-wrap:wrap;gap:6px}
+ .reg-info dd{text-align:left}
+ .reg-head p{margin-top:5px}
+}
+
+.day-agenda h2{font-size:16px;padding:16px 22px}
+.lesson{display:grid;align-items:center;grid-template-columns:135px minmax(0,1fr) auto;gap:14px;border-top:1px solid var(--line);padding:18px 22px;overflow-wrap:anywhere}
+.lesson-time{font-weight:650;color:var(--link);font-size:15px;font-variant-numeric:tabular-nums}
+.lesson small{display:block;color:var(--sub);margin-top:5px}
+:is(#registry-form,#score-form) label.plan-option{display:flex;align-items:flex-start;gap:14px;padding:15px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+:is(#registry-form,#score-form) .plan-option input{width:18px;height:18px;min-height:0;margin:2px 0;flex:none;accent-color:var(--action)}
+.plan-option:has(:disabled){color:var(--sub)}
+@media(max-width:740px){
+ .lesson{grid-template-columns:minmax(0,1fr);gap:7px;padding:15px 16px}
+ .day-agenda h2{padding:14px 16px}
+}
+
+.grade-grid,.gpa-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));gap:12px;padding:18px 24px}
+.grade-grid>div,.gpa-stats>div{display:grid;gap:6px;padding:16px;border-radius:12px;background:var(--bg);overflow-wrap:anywhere}
+.grade-grid b,.gpa-stats strong{font-size:21px;color:var(--link);font-variant-numeric:tabular-nums}
+.grade-grid small,.gpa-stats small,.grade-grid span{font-size:13px;color:var(--sub)}
+.grade-archive details{margin-inline:24px}
+.assessment-row{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:16px;align-items:end;margin:0 0 18px}
+.assessment-row .iconbtn{margin-bottom:2px}
+.assessment-tools{margin-top:20px}
+.assessment-tools strong{margin-left:auto;font-size:14px;color:var(--link)}
+#score-form{margin-top:24px}
+#score-form label{overflow-wrap:anywhere}
+@media(max-width:650px){
+ .assessment-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:12px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+ .assessment-row label:first-child{grid-column:1/-1}
+ .grade-grid,.gpa-stats{grid-template-columns:repeat(2,minmax(0,1fr));padding:14px;gap:8px}
+ .gpa-stats>div:first-child{grid-column:1/-1}
+}
+
+.submission-history p,.submission-history .note{margin-block:10px;line-height:1.55}
+.submission-history summary .pill{margin-left:auto}

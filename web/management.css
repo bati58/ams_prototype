@@ -1,0 +1,79 @@
+/* The shell, charts, forms and navigation use styles.css for all five roles. */
+[hidden]{display:none!important}
+#shell[aria-busy=true] button{cursor:progress}
+#main .opening{min-height:50vh}
+.overview-row .name-block>div,.directory .name-block>div{min-width:0;overflow-wrap:anywhere}
+.overview-row .iconbtn{flex:none}
+.overview-row .row-actions .btn{padding-inline:14px}
+.directory-title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.directory-title p{font-size:14px}
+.directory .list-tools{flex-wrap:wrap}
+.directory .list-tools select{max-width:100%;min-width:0}
+.directory .search-field{flex-basis:210px}
+.directory .search-field input{width:100%}
+.directory table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}
+.directory th,.directory td{padding:15px 16px;max-width:250px;overflow-wrap:anywhere}
+.directory th{font-size:12px;font-weight:600;color:var(--sub);background:var(--bg)}
+.directory th:last-child:not(:first-child),.directory td.actions{text-align:right}
+.directory td{border-top:1px solid var(--line)}
+.directory tbody tr:hover{background:color-mix(in srgb,var(--soft) 44%,transparent)}
+.directory td small{margin-top:3px;font-size:12px}
+.directory td .name-block{gap:10px}
+.directory .actions>div{display:flex;gap:7px;justify-content:flex-end;flex-wrap:wrap}
+.directory .btn{min-height:40px;padding:9px 13px;font-size:13px;white-space:nowrap}
+#pagination{display:flex;align-items:center;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line);padding:14px 18px;color:var(--sub);font-size:13px}
+#status{margin-right:auto}
+#editor{margin:0}
+#fields label{display:block;min-width:0;margin-bottom:17px}
+#fields label:last-child{margin-bottom:0}
+#fields .registration-classes{list-style:none;padding:0;margin:20px 0}
+#fields .registration-classes li{padding-block:9px;font-weight:600}
+#fields .registration-classes li+li{border-top:1px solid var(--line)}
+#fields>.pair{min-width:0}
+#fields .identity-tile h3{margin:3px 0 0}
+#fields p{max-width:75ch}
+@media(min-width:800px){
+ #editor #fields:has(#account-id){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;row-gap:20px}
+ #editor #fields:has(#account-id) label{margin:0}
+ #editor #fields p{grid-column:1/-1}
+}
+#fields label input,#fields label select{display:block;font:inherit;font-size:15px;font-weight:450;color:var(--ink);width:100%;min-height:46px;margin:7px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}
+#fields label input:read-only,#fields select:disabled{color:var(--sub)}
+#fields .toggle{display:flex;align-items:center;gap:10px;cursor:pointer}
+#fields .toggle input{width:18px;height:18px;min-height:0;padding:0;margin:0;accent-color:var(--action)}
+#fields p+label,#copy{margin-top:16px}
+select:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+#fields .pair{align-items:baseline;gap:16px}
+#fields .pair dt{color:var(--sub)}
+#fields .pair dd{text-align:right;font-weight:550}
+#fields{overflow-wrap:anywhere}
+@media(max-width:1230px){
+ .directory th,.directory td{padding-inline:12px}
+ .directory .btn{padding-inline:10px}
+ .overview-row{padding-inline:16px}
+}
+@media(max-width:1100px) and (min-width:960px),(max-width:876px){
+ .directory table,.directory tbody,.directory tr,.directory td{display:block;max-width:none}
+ .directory thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ .directory tr{padding:12px 18px}
+ .directory tr+tr{border-top:1px solid var(--line)}
+ .directory td{display:grid;grid-template-columns:28% minmax(0,1fr);align-items:center;gap:8px;border:0;padding:5px 0}
+ .directory td:before{content:attr(data-label);color:var(--sub);font-size:12px}
+ .directory td.actions,.directory td:has(.name-block){display:block}
+ .directory td.actions:before,.directory td:has(.name-block):before{display:none}
+ .directory .actions>div{justify-content:flex-start;margin-top:4px}
+ .directory .btn{min-height:44px;padding-inline:14px}
+}
+@media(max-width:640px){
+ .directory-title{gap:10px}
+ .directory-title p{font-size:13px}
+ .directory .list-tools .search-field{flex:1 1 100%;max-width:none}
+ .directory .list-tools select{flex:1 1 35%;font-size:13px}
+ .directory .list-tools .iconbtn{width:36px}
+ .directory tr{padding:10px 15px}
+ .overview-row{align-items:flex-start;gap:10px}
+ .overview-row:has(.row-actions){flex-wrap:wrap}
+ .overview-row .row-actions{width:100%;justify-content:space-between}
+ #fields label input,#fields label select{font-size:16px}
+ #pagination{padding:12px}
+}

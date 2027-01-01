@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary
+*.woff2 binary
+*.ttf binary
+*.whl binary
+AMS-Standalone.html linguist-generated=true

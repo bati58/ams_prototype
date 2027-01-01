@@ -1,0 +1,7 @@
+# Optional measurement and acceptance harnesses. Keep these outside the runtime image.
+playwright==1.66.1
+axe-playwright-python==0.1.10
+coverage==7.18.1
+cryptography==51.0.1
+PyYAML==6.0.5
+waitress==3.0.2

@@ -1,0 +1,38 @@
+# Local accounts, academic records and recovery copies
+/actor-data/
+/data/
+/backups/
+/restored-*/
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+
+# Local credentials and deployment configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Local recovery archive and original coursework outside the release
+/docs/history/
+/docs/Group_1_Academic_Management_Report.pdf
+
+# Dependencies installed by the launcher, test artifacts and builds
+/.runtime-*/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+node_modules/
+/dist/
+*.log
+.DS_Store
+Thumbs.db

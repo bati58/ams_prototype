@@ -1,0 +1,39 @@
+{
+  "scope": "Local three-role sample. Proposed HTTP exchange, exercised against the JavaScript model.",
+  "sequence": [
+    {
+      "request": {"actor":"S01","action":"register","code":"CSE210"},
+      "response": {"id":"S01-CSE210","state":"Registered","version":1}
+    },
+    {
+      "request": {"actor":"I01","action":"submit","id":"S01-CSE210","version":1,"mark":78},
+      "response": {"id":"S01-CSE210","state":"Submitted","version":2}
+    },
+    {
+      "request": {"actor":"R01","action":"return","id":"S01-CSE210","version":2,"reason":"Please check the laboratory total."},
+      "response": {"id":"S01-CSE210","state":"Returned","version":3}
+    },
+    {
+      "request": {"actor":"I01","action":"submit","id":"S01-CSE210","version":3,"mark":82},
+      "response": {"id":"S01-CSE210","state":"Submitted","version":4}
+    },
+    {
+      "request": {"actor":"R01","action":"publish","id":"S01-CSE210","version":2},
+      "error": {"status":409,"message":"This copy is out of date. The current record is v4. No decision was saved."}
+    },
+    {
+      "request": {"actor":"R01","action":"publish","id":"S01-CSE210","version":4},
+      "response": {"id":"S01-CSE210","state":"Published","version":5}
+    }
+  ],
+  "viewsAtRevision4": {
+    "S01": {"id":"S01-CSE210","code":"CSE210","student":"S01","state":"Registered","mark":null},
+    "I01": {"id":"S01-CSE210","code":"CSE210","student":"S01","state":"Submitted","version":4,"mark":82,"reason":""},
+    "I02": null,
+    "R01": {"id":"S01-CSE210","code":"CSE210","student":"S01","state":"Submitted","version":4,"mark":82,"reason":""}
+  },
+  "viewsAfterRelease": {
+    "S01": {"id":"S01-CSE210","code":"CSE210","student":"S01","state":"Published","mark":82},
+    "S02": null
+  }
+}

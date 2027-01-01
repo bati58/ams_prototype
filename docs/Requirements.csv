@@ -1,0 +1,41 @@
+﻿Requirement,Priority,Stakeholder needs,Target outcome,Verification route,Phase 2 coverage,Module
+FR-01,Must,N-07,Active users authenticate with username or email and password.,"TC-01, TC-02",Deferred · demo selector only,M1
+FR-02,Must,N-07,Enforce role and record access on every operation.,TC-03,Partial · selected views and write guards,M1
+FR-03,Must,N-08,"Admin creates, changes and deactivates accounts and assigns roles.",TC-04,Deferred,M1
+FR-04,Should,N-07,Single-use reset links expire as configured.,TC-04,Deferred,M1
+FR-05,Must,N-06,"Registrar maintains student details, programme, year and status.",TC-05,Deferred,M2
+FR-06,Should,N-06,Import valid CSV rows and explain rejected row numbers.,TC-05,Deferred,M2
+FR-07,Could,N-02,Students view their details and request corrections.,D1,Deferred,M2
+FR-08,Must,"N-06, N-08","Authorised staff maintain programmes, course codes, credits and prerequisites.",TC-06,Deferred · fixed sample catalogue,M3
+FR-09,Must,N-08,"Registrar defines academic years, terms and windows.","TC-06, TC-07",Example · open or closed only,M3
+FR-10,Must,N-01,Accept eligible current programme offerings in the permitted period.,TC-07,Partial · fixed term and offerings,M4
+FR-11,Must,N-01,"Reject failed prerequisites, loads, clashes, capacity and enabled clearance checks.","TC-08, TC-09","Partial · prior pass, duplicate and capacity. Other conditions are examples.",M4
+FR-12,Should,"N-05, N-09",Record and communicate an HOD registration decision.,TC-10,Deferred,M4
+FR-13,Should,N-01,Allow valid add and drop changes only by the deadline.,TC-11,Deferred,M4
+FR-14,Should,"N-02, N-08",Reject room and lecturer scheduling conflicts.,TC-12,Deferred,M5
+FR-15,Should,N-02,Give students and instructors their personal timetables.,TC-12,Deferred,M5
+FR-16,Must,N-03,Show only assigned rosters.,TC-13,Partial · selected instructor view,M6
+FR-17,Must,N-03,Accept valid component and exam marks from the assigned instructor.,TC-13,Partial · one mark. Components are examples.,M6
+FR-18,Must,N-04,"Calculate totals, grade, semester GPA and cumulative GPA under the applicable scale.","TC-14, TC-15","Example · total, grade and points only",M6
+FR-19,Must,N-05,Require HOD then Registrar approval of the current version before publication.,TC-16,Partial · Registrar and version checks. HOD sequence is an example.,M6
+FR-20,Must,N-02,Let students see their released results and download a personal PDF transcript.,TC-17,Partial · published result view only,M6
+FR-21,Should,N-11,Lock published results and retain authorised correction reasons.,"TC-16, TC-19",Partial · lock only after release,M6
+FR-22,Should,N-09,"Deliver in-app and email notices for decisions, deadlines and publication.",TC-10,Deferred · local confirmations only,M7
+FR-23,Should,"N-05, N-10","Export enrolment, performance and pass rates to PDF and CSV.",TC-18,Deferred,M8
+FR-24,Could,N-10,Restrict dashboard totals to the signed-in user’s reporting scope.,TC-18,Partial · counts for the selected identity,M8
+FR-25,Must,N-11,"Record actor, time, action and affected record for security and data changes.",TC-19,Partial · accepted academic transitions only,XC
+NFR-01,Must,"N-12, N-13",At least 95% of requests complete in 3 seconds at 200 concurrent users.,TC-20,Deferred,XC
+NFR-02,Should,N-13,At least 95% complete in 5 seconds at 500 concurrent users.,TC-20,Deferred,XC
+NFR-03,Should,N-13,"Monthly availability of 99% or better during registration and release, excluding approved maintenance.",A1,Deferred,XC
+NFR-04,Must,N-11,"Daily backups, restore in at most 4 hours, at most 24 hours of data loss.",TC-22,Deferred,XC
+NFR-05,Must,"N-07, N-11",Only individually salted bcrypt or Argon2 password hashes.,TC-21,Deferred,XC
+NFR-06,Must,N-07,Deployed browser traffic uses TLS 1.2 or newer.,TC-21,Deferred,XC
+NFR-07,Must,"N-07, N-11",No unresolved severity 1 or 2 findings at the agreed assessment.,TC-21,Deferred,XC
+NFR-08,Should,N-07,Expire after 30 idle minutes. Lock accounts for 15 minutes after five consecutive failed sign-ins.,TC-02,Deferred,XC
+NFR-09,Should,"N-01, N-12",Unaided registration within 10 minutes and mean System Usability Scale score at least 68.,TC-23,Deferred · observe at least ten new users,XC
+NFR-10,Must,N-12,"Core tasks from 360 px in the latest two Chrome, Firefox, Edge and Safari versions.",TC-23,Partial · Chromium viewports only,XC
+NFR-11,Could,N-12,"Readable contrast, labelled controls and keyboard access to all core tasks.",I1,Partial · automated checks on selected views,XC
+NFR-12,Should,N-11,Document interfaces and measure at least 70% statement coverage in business logic tests.,A2,"Partial · model contract and tests, coverage target unverified",XC
+NFR-13,Must,"N-04, N-08","Authorised changes to scales, credit limits and windows require no code edits and preserve prior results.",TC-24,Deferred · hypothetical inputs only,XC
+NFR-14,Should,N-11,Run an open-source stack in Linux containers.,D2,Deferred,XC
+NFR-15,Must,"N-07, N-11",Restrict collection and access to an approved inventory of fields and roles.,I2,Deferred · inventory needs approval,XC

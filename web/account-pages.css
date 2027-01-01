@@ -1,0 +1,36 @@
+/* The account section is a child of the active portal's main element. */
+main:has(>#account-page)>:not(#account-page){display:none!important}
+#account-page{--border:var(--line,var(--edge));--hint:var(--sub,var(--muted));--accent:var(--link,var(--blue));min-width:0;overflow-wrap:anywhere}
+#account-page button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;font-weight:600;font-size:14px}
+#account-page .glyph{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#account-page .account-back{border:0;color:var(--accent);background:none;padding:0;font-size:13px}
+#account-page .account-back .glyph{transform:rotate(180deg)}
+#account-page .account-back:hover{text-decoration:underline}
+#account-content{margin-top:10px;padding:clamp(18px,2.4vw,34px);border:1px solid var(--border);background:var(--paper);border-radius:16px;box-shadow:var(--shadow,none)}
+#account-title{font-size:clamp(24px,2.2vw,31px);letter-spacing:-.035em;margin:0;line-height:1.3;outline:none}
+#account-content .who{display:flex;align-items:center;gap:16px;margin:24px 0}
+#account-content .portrait{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--soft);color:var(--accent);font-size:18px}
+#account-content strong{display:block;font-size:20px}
+#account-content dl,#account-content form{margin:0;padding:0;box-shadow:none;border:0;display:block}
+#account-page .account-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center;gap:10px 28px;padding:18px 0;border-top:1px solid var(--border)}
+#account-page dt,#account-page small,#account-page .account-intro{color:var(--hint);font-size:14px}
+#account-page dd{margin:0;white-space:pre-line;font-weight:550}
+#account-page label{font-size:15px;font-weight:600;margin:0}
+#account-page small{display:block;font-size:13px;font-weight:450;margin-top:4px}
+#account-page .account-intro{margin:8px 0 24px}
+#account-page form .account-row{grid-template-columns:minmax(0,1fr) minmax(210px,42%)}
+#account-page input{width:100%;min-width:0;margin:0;min-height:46px;box-sizing:border-box;border:1px solid var(--border);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 12px;font:inherit}
+#account-page :is(button,input):focus-visible{outline:3px solid var(--sky,var(--accent));outline-offset:2px}
+.account-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;padding-top:20px;border-top:1px solid var(--border)}
+#account-page .account-actions button{border-radius:10px;padding:10px 18px}
+#account-page .secondary{border:1px solid var(--border);color:var(--accent);background:var(--paper)}
+#account-page .primary{border:0;background:var(--action,#2357d9);color:white}
+#account-page .primary:hover{background:var(--hover,#1747c2)}
+#password-error:not(:empty){margin-bottom:16px;color:var(--danger,#bf2835);font-size:14px}
+@media(max-width:620px){
+ #account-page .account-row,#account-page form .account-row{grid-template-columns:minmax(0,1fr);gap:6px;padding:14px 0}
+ #account-page .account-actions button{padding-inline:12px;font-size:13px}
+ #account-page input{font-size:16px}
+ #account-content .who{gap:12px;margin-block:18px}
+ #account-content strong{font-size:17px}
+}

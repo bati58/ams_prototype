@@ -1,0 +1,41 @@
+name: ams
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    environment:
+      AMS_HOST: ${AMS_HOST:?Set the public hostname}
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777,size=64m
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - ${AMS_RECORDS:?Set the private database path}:/records
+      - ${AMS_BACKUPS:?Set the separate backup path}:/backups
+    networks: [backend]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,urllib.request as u; u.urlopen(u.Request('http://127.0.0.1:8080/healthz',headers={'Host':os.environ['AMS_HOST']}),timeout=5)"]
+      interval: 60s
+      timeout: 10s
+      retries: 2
+    stop_grace_period: 45s
+  gateway:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    ports: ["443:443"]
+    environment:
+      AMS_HOST: ${AMS_HOST:?Set the public hostname}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ${AMS_CERTS:?Set the certificate path}:/certs:ro
+    networks: [frontend, backend]
+networks:
+  frontend: {}
+  backend:
+    internal: true

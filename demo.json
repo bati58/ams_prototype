@@ -1,0 +1,249 @@
+{
+  "phase": "15",
+  "departments": {
+    "CSE": "Computer Science and Engineering",
+    "IT": "Information Technology"
+  },
+  "people": {
+    "S01": {
+      "name": "Hana Bekele",
+      "role": "Student",
+      "department": "CSE"
+    },
+    "S02": {
+      "name": "Dawit Alemu",
+      "role": "Student",
+      "department": "IT"
+    },
+    "I01": {
+      "name": "Sara Tesfaye",
+      "role": "Instructor",
+      "department": "CSE"
+    },
+    "I02": {
+      "name": "Elias Tadesse",
+      "role": "Instructor",
+      "department": "IT"
+    },
+    "R01": {
+      "name": "Meron Abebe",
+      "role": "Registrar",
+      "department": null
+    }
+  },
+  "terms": [
+    {
+      "id": "T1",
+      "name": "Sample term",
+      "active": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "T1-A",
+      "term": "T1",
+      "name": "A"
+    }
+  ],
+  "courses": [
+    {
+      "code": "CSE210",
+      "title": "Database Systems",
+      "icon": "Database",
+      "tone": "blue",
+      "department": "CSE"
+    },
+    {
+      "code": "CSE220",
+      "title": "Computer Networks",
+      "icon": "Network",
+      "tone": "teal",
+      "department": "CSE"
+    },
+    {
+      "code": "CSE310",
+      "title": "Advanced Databases",
+      "icon": "Layers",
+      "tone": "purple",
+      "prerequisite": "CSE210",
+      "department": "IT"
+    }
+  ],
+  "offerings": [
+    {
+      "id": "CSE210",
+      "section": "T1-A",
+      "code": "CSE210",
+      "capacity": 1,
+      "instructor": "I01"
+    },
+    {
+      "id": "CSE220",
+      "section": "T1-A",
+      "code": "CSE220",
+      "capacity": 3,
+      "instructor": "I01"
+    },
+    {
+      "id": "CSE310",
+      "section": "T1-A",
+      "code": "CSE310",
+      "capacity": 2,
+      "instructor": "I02"
+    }
+  ],
+  "passes": {
+    "S01": [],
+    "S02": [
+      "CSE210"
+    ]
+  },
+  "example": {
+    "series": "myaouvpx-wdb781k0q9c",
+    "rows": [
+      {
+        "id": "S02-CSE220",
+        "code": "CSE220",
+        "student": "S02",
+        "version": 3,
+        "mark": 91,
+        "reason": "",
+        "state": "Published"
+      },
+      {
+        "id": "S02-CSE310",
+        "code": "CSE310",
+        "student": "S02",
+        "version": 1,
+        "mark": null,
+        "reason": "",
+        "state": "Registered"
+      },
+      {
+        "id": "S01-CSE220",
+        "code": "CSE220",
+        "student": "S01",
+        "version": 3,
+        "mark": 67,
+        "reason": "Check the practical assessment total.",
+        "state": "Returned"
+      },
+      {
+        "id": "S01-CSE210",
+        "code": "CSE210",
+        "student": "S01",
+        "version": 4,
+        "mark": 82,
+        "reason": "",
+        "state": "Submitted"
+      }
+    ],
+    "events": [
+      {
+        "seq": 1,
+        "id": "S02-CSE220",
+        "actor": "S02",
+        "state": "Registered",
+        "version": 1,
+        "reason": "",
+        "time": "2026-09-14T07:00:00.000Z"
+      },
+      {
+        "seq": 2,
+        "id": "S02-CSE220",
+        "actor": "I01",
+        "state": "Submitted",
+        "version": 2,
+        "reason": "",
+        "time": "2026-09-14T07:06:00.000Z"
+      },
+      {
+        "seq": 3,
+        "id": "S02-CSE220",
+        "actor": "R01",
+        "state": "Published",
+        "version": 3,
+        "reason": "",
+        "time": "2026-09-14T07:12:00.000Z"
+      },
+      {
+        "seq": 4,
+        "id": "S02-CSE310",
+        "actor": "S02",
+        "state": "Registered",
+        "version": 1,
+        "reason": "",
+        "time": "2026-09-14T07:18:00.000Z"
+      },
+      {
+        "seq": 5,
+        "id": "S01-CSE220",
+        "actor": "S01",
+        "state": "Registered",
+        "version": 1,
+        "reason": "",
+        "time": "2026-09-14T07:24:00.000Z"
+      },
+      {
+        "seq": 6,
+        "id": "S01-CSE220",
+        "actor": "I01",
+        "state": "Submitted",
+        "version": 2,
+        "reason": "",
+        "time": "2026-09-14T07:30:00.000Z"
+      },
+      {
+        "seq": 7,
+        "id": "S01-CSE220",
+        "actor": "R01",
+        "state": "Returned",
+        "version": 3,
+        "reason": "Check the practical assessment total.",
+        "time": "2026-09-14T07:36:00.000Z"
+      },
+      {
+        "seq": 8,
+        "id": "S01-CSE210",
+        "actor": "S01",
+        "state": "Registered",
+        "version": 1,
+        "reason": "",
+        "time": "2026-09-14T07:42:00.000Z"
+      },
+      {
+        "seq": 9,
+        "id": "S01-CSE210",
+        "actor": "I01",
+        "state": "Submitted",
+        "version": 2,
+        "reason": "",
+        "time": "2026-09-14T07:48:00.000Z"
+      },
+      {
+        "seq": 10,
+        "id": "S01-CSE210",
+        "actor": "R01",
+        "state": "Returned",
+        "version": 3,
+        "reason": "Please check the laboratory total.",
+        "time": "2026-09-14T07:54:00.000Z"
+      },
+      {
+        "seq": 11,
+        "id": "S01-CSE210",
+        "actor": "I01",
+        "state": "Submitted",
+        "version": 4,
+        "reason": "",
+        "time": "2026-09-14T08:00:00.000Z"
+      }
+    ]
+  },
+  "limit": 300,
+  "empty": {
+    "series": "myaouvpx-jqfvs53tfop",
+    "rows": [],
+    "events": []
+  }
+}
