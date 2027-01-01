@@ -181,7 +181,7 @@ D1 covers profile correction, D2 clean deployment, I1 accessibility, I2 inventor
 
 These observations are browser or JavaScript equivalents only. The report’s separate 15 service-test results belong to sample version 1.0. They have not been carried forward as backend passes for this build.
 
-**Evidence files** · Run the two Node suites and browser scripts listed in the project README. The screenshot set under `docs/screens` shows the role decisions and examples. The tests use `model.js` for the sample, `policy.js` for hypothetical inputs and `checks.js` for the role-specific display. Every decision still needs independent review against the authoritative university policy.
+See the [project guide](../README.md) for the current test commands. Each decision still needs independent review against university policy.
 
 ## Service boundary for the next implementation stage
 

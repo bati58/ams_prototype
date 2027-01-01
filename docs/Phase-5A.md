@@ -7,14 +7,9 @@
 
 The review uses the updated Group 1 report, especially §§3.4.5–7, 3.5.1–6 and 3.6.1–2, Tables 12, 13, 16 and 17, the P-01–P-15 checks and the day 10 review criteria. See the [Phase 4 role and interface map](Phase-4.md), [requirements register](Phase-2.md) and [tested request examples](Interface-examples.json).
 
-## Run the review
+## Earlier review workflow
 
-1. Open the prototype and choose **Design review** under **Prototype** in the sidebar. On a phone choose **More → Design review**.
-2. Choose Student, Instructor or Registrar. Each role offers eight cases. Selecting a case creates temporary records with the same rules and forms used in the normal prototype.
-3. Select **Cases** to pick another situation, the restart icon to repeat the current case or **Exit** to return to the previous sample. Close any open panel first. An unsent draft prompts you to keep editing or discard it.
-4. Use the [24-case worksheet](Review-cases.csv) to record what the participant saw. Use [the visual comparison](State-review.html) for the phone, tablet and desktop reference screens.
-
-**Practice data is temporary.** The rehearsals use S01, I01 and R01. They leave both saved academic samples unchanged. Returning to a sample reads its latest state, which could include changes made in another tab. Reloading the browser starts in My sample as S01. Theme preferences may persist across cases.
+The retired Design review module used temporary records for 24 scenarios across three roles. The examples below document that review. See the [acceptance record](Acceptance.md) for the current five-role prototype.
 
 ### Three useful walkthroughs
 
@@ -108,8 +103,8 @@ The sample schema consists of `person`, `offering`, `passed`, `enrollment` and `
 ### What is covered
 
 - [Model, rules and browser-state tests](../tests/) cover 38 automated cases. The [new state tests](../tests/component-states.test.cjs) check damaged data, independent samples, failed writes and input boundaries.
-- [Interactive state checks](../tests/states.cjs) exercise all 24 cases. Thirteen selected views are captured at 360, 768 and 1440 CSS pixels. The [responsive inventory](../tests/responsive.cjs) also checks all 21 role/page combinations at seven widths.
-- [Workflow checks](../tests/workflow.cjs) cover the accepted path, concurrent registration, stale publication, reload and result ownership. [Policy checks](../tests/interface.cjs) keep illustrative rule examples separate from saved records.
+- During Phase 5A, interactive checks covered 24 scenarios and the responsive checks covered 21 role and page combinations at seven widths.
+- Workflow checks covered registration, competing requests, stale publication, reload and result ownership. Policy checks covered the separation of rule examples from saved records.
 - The tests use Chromium in emulated windows. Automated accessibility checks cover selected states. Physical devices, assistive technology, other browsers and unaided usability trials still require human review.
 
 | Report coverage | Evidence boundary |
@@ -127,5 +122,3 @@ The sample schema consists of `person`, `offering`, `passed`, `enrollment` and `
 | Instructor representative | Confirm the correction comparison, permitted mark format and draft behaviour. | Open |
 | Registrar | Confirm return wording, feedback limit, version visibility and release authority for the sample. | Open |
 | Implementation lead and tester | Confirm endpoint fields, transaction boundaries and the P-13–P-15 rollback and restore plan. | Open |
-
-Keep the [review worksheet](Review-cases.csv) as a record of actual user observations. The report’s five-role university design and the existing PERN application remain separate from this classroom prototype.

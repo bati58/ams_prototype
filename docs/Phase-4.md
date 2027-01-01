@@ -1,7 +1,7 @@
 # Phase 4 · Responsive interface and record design
 
 **Academic Management System · Group 1 · Adama Science and Technology University**  
-Preliminary Design Review, days 8–9. Prepared for team review. The browser prototype builds on the [Phase 3 navigation study](Phase-3.md) and [Phase 2 business rules](Phase-2.md).
+Preliminary Design Review, days 8–9. These notes describe the earlier interface. See the [project guide](../README.md) for the current prototype. The browser prototype builds on the [Phase 3 navigation study](Phase-3.md) and [Phase 2 business rules](Phase-2.md).
 
 ## A two-minute review
 
@@ -23,23 +23,6 @@ The worked example and fresh sample are independent. The worked example has four
 | Feedback | Each successful change shows a receipt and a link to the next list. Rejected decisions explain the recovery action. | Empty queues offer a relevant next step. A no-match state offers to clear filters. Stacked policy forms link between the inputs and the decision. |
 
 The table switch is available at 850–959 px with the sidebar tucked away and from 1130 px with it present. At 960–1129 px the open sidebar leaves less space, so records use cards. The event history remains an ordered timeline in every layout. The same table supplies the cards and full rows, which keeps their values synchronised. Search terms combine across names, identifiers, courses and relevant statuses. Counts update after text and class filtering. Empty numeric fields sort last. Lists offer pages of 5, 10 or 20 when the original set exceeds five records.
-
-### Screen evidence
-
-Open [Screen review](Screen-review.html) to compare devices or enlarge a capture. All images below are browser captures of fictional records. The wider panels deliberately dim the underlying list.
-
-| Interaction | Phone · 360 | Tablet · 768 | Desktop · 1440 |
-|---|---|---|---|
-| Student course catalogue | [Phone](screens/phase4/catalogue-360.png) | [Tablet](screens/phase4/catalogue-768.png) | [Desktop](screens/phase4/catalogue-1440.png) |
-| Student published result | [Phone](screens/phase4/published-result-360.png) | [Tablet](screens/phase4/published-result-768.png) | [Desktop](screens/phase4/published-result-1440.png) |
-| Instructor class list | [Phone](screens/phase4/class-list-360.png) | [Tablet](screens/phase4/class-list-768.png) | [Desktop](screens/phase4/class-list-1440.png) |
-| Instructor class breakdown | [Phone](screens/phase4/class-detail-360.png) | [Tablet](screens/phase4/class-detail-768.png) | [Desktop](screens/phase4/class-detail-1440.png) |
-| Instructor correction | [Phone](screens/phase4/correction-360.png) | [Tablet](screens/phase4/correction-768.png) | [Desktop](screens/phase4/correction-1440.png) |
-| Registrar review | [Phone](screens/phase4/review-360.png) | [Tablet](screens/phase4/review-768.png) | [Desktop](screens/phase4/review-1440.png) |
-| Registrar return | [Phone](screens/phase4/return-360.png) | [Tablet](screens/phase4/return-768.png) | [Desktop](screens/phase4/return-1440.png) |
-| Registrar event history | [Phone](screens/phase4/history-360.png) | [Tablet](screens/phase4/history-768.png) | [Desktop](screens/phase4/history-1440.png) |
-
-For the fresh starting state, open [S01’s catalogue](screens/phase4/student-courses-1440.png) and [the registration confirmation](screens/phase4/registration-1440.png).
 
 ## Screen and permission map
 
@@ -148,10 +131,10 @@ Trying to publish v2 after v4 exists produces a conflict. The record stays at v4
 | Check | Evidence and boundary |
 |---|---|
 | Model and view contracts | The [unit tests](../tests/) cover 30 cases. They include combined filters, zero and unmarked values, event paging, the action field lists and the five accepted transitions. |
-| Responsive inventory | [Responsive checks](../tests/responsive.cjs) visit each of the 21 destinations at 360, 768, 850, 960, 1024, 1130 and 1440 CSS pixels. The layout assertions measure document, panel, control-group and record widths. This includes both sides of the change from drawer to sidebar. |
+| Responsive inventory | Phase 4 responsive checks visited each of the 21 destinations at 360, 768, 850, 960, 1024, 1130 and 1440 CSS pixels. The layout assertions measure document, panel, control-group and record widths. This includes both sides of the change from drawer to sidebar. |
 | Interaction | At 360, 768 and 1440 px the script opens class details, follows a status into the class list, tests the correction comparison and restores focus on dismissal. It also retains an unsent return reason, pages through the 11-event example and opens one enrolment’s history. |
-| Academic workflow | The [walkthrough](../tests/workflow.cjs) covers the last place, prerequisites, invalid fields, correction, a stale publication, the five-event history and the correct result owner. Two open tabs exercise competing registrations on the same origin. |
-| Interface comparison | The [design test](../tests/design.cjs) repeats the Phase 3 comparison with the new panels and lists. Dashboard and My tasks lead to the same result. The [policy test](../tests/interface.cjs) also checks storage failure and isolation of the examples. |
+| Academic workflow | The Phase 4 walkthrough covered the last place, prerequisites, invalid fields, correction, a stale publication, the five-event history and the correct result owner. Two open tabs exercise competing registrations on the same origin. |
+| Interface comparison | The design test repeated the Phase 3 comparison with the new panels and lists. Dashboard and My tasks lead to the same result. The policy test also checked storage failure and isolation of the examples. |
 
 ### Findings during refinement
 

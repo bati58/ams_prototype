@@ -1,4 +1,4 @@
-> **Current release** · See [Phase 7.1](Phase-7.md) for the local sign-in flow, verification commands and handover. The design decisions below record earlier stages.
+> See the [project guide](../README.md) for current sign-in and verification steps. The design decisions below record earlier stages.
 
 # AMS prototype implementation plan
 
@@ -24,7 +24,7 @@ Design the demonstration around one question. **Can a student, an instructor and
 | Days 11–15 | 5B. Build or refine one working part each day. | Rehearse on a fresh copy. |
 | Days 16–20 | Integrate, observe users, correct defects and demonstrate. | Record what passed and what is still open. |
 
-> **Phase 5A status.** The [Critical Design Review](Phase-5A.md) includes an interactive rehearsal, [39 reference captures](State-review.html) and [24 observation cases](Review-cases.csv). Human review is open. The [Phase 4 data map](Phase-4.md) remains the service handoff. Python and SQLite integration belongs to Phase 5B. The separate PERN application is unchanged.
+> The [Critical Design Review](Phase-5A.md) records the earlier three-role rehearsal. The [Phase 4 data map](Phase-4.md) describes the handoff to Python and SQLite in Phase 5B.
 
 The report describes prior sample runs. This plan schedules a new design review and verification pass. The browser checks listed in the [project guide](../README.md) apply to the interactive screens only. Integration checks remain open. Screen layouts, colours and interaction refinements are recommendations.
 
