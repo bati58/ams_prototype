@@ -188,8 +188,8 @@ function registrations(){
   }).join('');
   return `<div class="page-title directory-title"><div><h1>Registrations</h1><p>${esc(data.title)} · Current term</p></div>
     ${button('refresh',icon('RefreshCw',16)+'Refresh','btn secondary')}</div>`+
-    panel(shell.offline?'Confirmed registrations':'Registration requests','',body||empty('ClipboardCheck',shell.offline?'No registrations yet':'No requests yet',
-      shell.offline?'Students who register for this department in My sample appear here.':'Students who need department approval will appear here.'));
+    panel('Registration requests','',body||empty('ClipboardCheck',shell.offline?'No registrations yet':'No requests yet',
+      shell.offline?'Confirmed registrations and pending requests appear here.':'Students who need department approval will appear here.'));
 }
 function decide(id){
   const items=data.requests.filter(r=>r.id===Number(id));

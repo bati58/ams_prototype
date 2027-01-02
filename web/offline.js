@@ -60,7 +60,8 @@
     const record=x=>x&&typeof x==='object'&&!Array.isArray(x);
     function valid(ok){if(!ok)throw Error('Invalid stored record')}
     valid(record(db)&&str(db.version)&&Array.isArray(db.cases)&&Array.isArray(db.reviews));
-    ComponentStates.decode(JSON.stringify(db.academic));
+    const catalog=db.catalog?checkCatalog(db.catalog,db.academic):null;
+    ComponentStates.decode(JSON.stringify(db.academic),catalog);
     valid(db.receipts==null||record(db.receipts)&&Object.entries(db.receipts).every(([k,v])=>k.startsWith('request:')&&str(v)));
     valid(db.last==null||str(db.last.id)&&str(db.last.body));
     const {accounts}=readDirectory();
@@ -174,42 +175,14 @@
     const cases=rows.slice(start,start+limit).map(({timeline,...row})=>row);
     return {...base,cases,offset:start,total:rows.length,limit};
   }
-  // The practice term allows direct changes until an instructor submits the first mark.
-  function studentSchedule(academic,actor,view){
-    const rows=new Map(academic.rows.filter(r=>r.student===actor).map(r=>[r.id,r]));
-    const courses=new Map(view.offerings.map(c=>{
-      c.credits??=3;
-      c.sectionName=AMS_SEED.sections.find(section=>section.id===c.section).name;
-      return [c.code,c];
-    }));
-    let confirmed=0;
-    for(const r of view.rows){
-      const stored=rows.get(r.id),c=courses.get(r.code);
-      confirmed+=c.credits;
-      r.offering=c.offering;
-      if(stored.state==='Registered')r.dropVersion=stored.version;
+  function state(db,actor,dataset,imported){
+    if(dataset==='sample'){
+      const {accounts}=readDirectory();
+      const view=academicContext(db,accounts).view(accounts[actor]);
+      if(imported)view.registry.imported=imported;
+      return {actor,dataset,version:db.version,series:db.academic.series,...view};
     }
-    const plans=[];
-    for(const event of academic.events){
-      if(!rows.has(event.id)||!['Registered','Dropped'].includes(event.state))continue;
-      const c=courses.get(rows.get(event.id).code);
-      plans.push({id:event.seq,code:c.code,title:c.title,section:c.sectionName,submitted:event.time,
-        status:event.state==='Registered'?'Approved':'Dropped'});
-    }
-    view.currentTerm=AMS_SEED.terms[0];
-    view.schedule={practice:true,confirmed,reserved:0,classes:[],plans:plans.reverse(),
-      policy:{minimum:0,approval:false,clearance:false,restrict_programme:false}};
-  }
-  function state(db,actor,dataset){
-    const staff=Model.people[actor].role==='Registrar';
     const view=Model.view(db.academic,actor);
-    if(dataset==='sample'&&Model.people[actor].role==='Student')studentSchedule(db.academic,actor,view);
-    if(staff||Model.people[actor].role==='Instructor'){
-      for(const row of view.rows){
-        const decision=db.departmentReviews?.[row.id];
-        if(decision?.version===row.version)row.offlineApproval=decision;
-      }
-    }
     const visible=new Set([actor,...view.rows.map(r=>r.student),...view.events.map(e=>e.actor),...view.offerings.map(c=>c.instructor)]);
     const people=Object.fromEntries([...visible].map(id=>[id,{name:Model.people[id].name,role:Model.people[id].role}]));
     return {actor,dataset,version:db.version,series:db.academic.series,...view,people};
@@ -227,7 +200,7 @@
     const desk=action==='view'&&body.desk;
     requireValue(!!user&&actor===user&&['sample','example'].includes(dataset)&&
       (writing||desk||Object.hasOwn(Model.people,actor)),403,'Unknown sample or role.');
-    let db=load(dataset);
+    let db=load(dataset),imported;
     if(desk){
       requireValue(!body.series||body.series===db.academic.series,409,'The sample changed. Reopen Help & support.');
       return supportView(db,actor,dataset,staff,desk);
@@ -244,12 +217,21 @@
         if(action==='reset'){
           requireValue(actor==='R01',403,'Only the Registrar can reset a sample.');
           requireValue(version===db.version,409,'The sample changed. Review it before resetting.');
+          const catalog=db.catalog;
           db=initial(dataset);
+          if(catalog){
+            catalog.plans=[];
+            catalog.term.forEach(t=>t.active=t.id===AMS_SEED.terms[0].id);
+            catalog.version++;
+            db.catalog=catalog;
+          }
         }else if(writing){
           db.caseReceipts??={};
           db.caseReceipts[key]=support(db,actor,staff,action.slice(5),data);
+        }else if(dataset==='sample'){
+          imported=academicContext(db,readDirectory().accounts).apply(action,data);
         }else{
-          if(action.startsWith('registry.'))requireValue(dataset==='sample',403,'Use My sample for Add / drop.');
+          requireValue(!action.startsWith('registry.'),403,'Use My sample for academic setup.');
           db.academic=Model.apply(db.academic,actor,{...data,action});
         }
         db.version=uid();
@@ -259,7 +241,7 @@
       }
       if(writing)return supportView(db,actor,dataset,staff,{page:'case',id:db.caseReceipts?.[key]||data.id});
     }
-    return state(db,actor,dataset);
+    return state(db,actor,dataset,imported);
   }
   const api=async (path,options)=>{
     try{

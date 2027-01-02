@@ -46,10 +46,8 @@ const registryMenus={
   Instructor:{inbox,reports,assessments:['ClipboardList','Assessments'],timetable:['CalendarDays','My timetable']},
   Student:{inbox,transcript:['ScrollText','My transcript'],gpa:['GraduationCap','My GPA'],timetable:['CalendarDays','My timetable'],adddrop:['ClipboardCheck','Add / drop'],studentfile:['GraduationCap','My student record']}
 };
-const hasRegistry=()=>!offline&&mode==='term'&&!!registryMenus[role()];
-const practiceRegistration=()=>offline&&mode==='term'&&role()==='Student';
-const pagesForRole=()=>({...nav[role()],...(hasRegistry()?registryMenus[role()]:
-  practiceRegistration()?{adddrop:registryMenus.Student.adddrop}:{}),inbox,support:SupportUI.page});
+const hasRegistry=()=>mode==='term'&&!!registryMenus[role()];
+const pagesForRole=()=>({...nav[role()],...(hasRegistry()?registryMenus[role()]:{}),inbox,support:SupportUI.page});
 /* REGISTRY */
 window.addEventListener('ams-refresh',()=>{
  if(working)return;
@@ -175,7 +173,6 @@ function deskMenu(v){
    button('refresh',icon('RefreshCw',18)+'<span>Refresh records</span>','nav-btn drawer-refresh')+
    button('dataset',icon('FlaskConical',18)+'<span>Demo data</span>','nav-btn','aria-label="Demo data"');
  const groups=Workspace.groups(role());
- if(practiceRegistration())groups[1]=[...groups[1],'adddrop'];
  if(hasRegistry()){
    groups[0]=[...groups[0],'inbox'];
    if(role()==='Instructor'){
@@ -616,7 +613,7 @@ function demoData(){
 }
 function reset(){
  const label=mode==='term'?'My sample':'Worked example';
- showPage('Reset '+label+'?',`<p>This replaces registrations, results and support requests in “${label}”. ${offline?'':'Academic setup, student profiles and correction history stay in place. Timetables, clearance, grading policies and assessment components also remain. Submissions, amendment histories, notifications and their local copies are cleared. All term reservations and registrations are cleared and the original term becomes active.'} Export any needed evidence first. Accounts and the other dataset are preserved.</p>`,
+ showPage('Reset '+label+'?',`<p>This replaces registrations, results and support requests in “${label}”. ${mode==='example'?'':'Academic setup, student profiles and correction history stay in place. Timetables, clearance, grading policies and assessment components also remain. Submissions, amendment histories, notifications and their local copies are cleared. All term reservations and registrations are cleared and the original term becomes active.'} Export any needed evidence first. Accounts and the other dataset are preserved.</p>`,
  cancel()+button('reset-confirm','Reset dataset','btn danger'));
 }
 function act(a,b,c){
@@ -628,7 +625,6 @@ function act(a,b,c){
   case 'add-part':case 'sample-parts':case 'remove-part':editRows(a,b);break;
   case 'registry':
    if(hasRegistry()&&view()?.registry)registryAction(b,c);
-   else if(practiceRegistration()&&view()?.schedule&&['add','drop'].includes(b))schedulingAction(b,c);
    break;
   case 'retry-read':refreshView(true);break;
   case 'keep-editing':resumeEditing();break;

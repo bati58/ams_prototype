@@ -15,10 +15,13 @@ Abel Girma (H01)      Head of Department
 For manual sign-in, use an ID or email and the initial password AMSdemo7.
 Changing it affects manual sign-in in this browser. Shortcuts stay available.
 S02 and I02 are also available through the form for practice.
-The department dashboard shows My sample. Use the Python edition for
-admin-assigned passwords, recovery links and mandatory approvals.
-In My sample, Student > Add / drop supports direct course additions.
-Select Drop and confirm to release a seat before a mark is submitted.
+Choose Demo data > My sample for the full academic sidebar in both editions.
+Switch between accounts in the same browser and file to share practice records.
+Offline accounts use the initial demo password. Use the Python edition for
+admin-assigned passwords and recovery links. Offline transcripts and reports
+can be printed or saved as PDF using your browser's print dialog.
+The default practice term allows direct registration and unassessed drops.
+The Registrar can configure deadlines and approvals in Registration rules.
 Use the account button at the top right to log out and change accounts.
 Sign-in is simulated. Data stays in this browser when local storage is available.
 

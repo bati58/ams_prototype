@@ -135,20 +135,12 @@ function previewScores(save){
     out.innerHTML=note('Enter all scores with up to two decimal places. A zero counts as a score.');
     return;
   }
-  // Match the server’s half-up calculation, including exact grade boundaries.
-  const units=x=>BigInt(Math.round(Number(x)*100));
-  let n=0n,den=1n;
-  const parts=d.subject.plan.components.map((part,i)=>{
-    const maximum=units(part.maximum);
-    n=n*maximum+units(scores[i])*units(part.weight)*den;
-    den*=maximum;
-    return {...part,score:scores[i]};
-  });
+  const parts=d.subject.plan.components.map((part,i)=>({...part,score:scores[i]}));
   if(parts.some(x=>Number(x.score)>x.maximum)){
     out.innerHTML=note('A score exceeds its maximum.','amber');
     return;
   }
-  const total=Number((2n*n+den)/(2n*den))/100;
+  const total=Model.weightedTotal(parts);
   const [,letter,points]=scale.bands.find(([min])=>total>=min);
   const outcome=note('Weighted total · '+total+' / 100 · '+letter+' · '+points+' points · Scale v'+scale.version);
   out.innerHTML=outcome;

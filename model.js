@@ -30,6 +30,18 @@ const Model = (() => {
   const actorRole=id=>typeof id==='string'&&Object.hasOwn(people,id)?people[id].role:null;
   const assigned=(row,actor)=>course(row.code).instructor===actor;
   const reasonLimit=seed.limit;
+  // Scores, maxima and weights have at most two decimal places. Sum the
+  // fractions before rounding once, so grade boundaries match the portal.
+  function weightedTotal(parts) {
+    const units=x=>BigInt(Math.round(Number(x)*100));
+    let n=0n,den=1n;
+    for(const part of parts){
+      const maximum=units(part.maximum);
+      n=n*maximum+units(part.score)*units(part.weight)*den;
+      den*=maximum;
+    }
+    return Number((2n*n+den)/(2n*den))/100;
+  }
   function validateMark(value) {
     const raw=['number','string'].includes(typeof value)?String(value).trim():'';
     if(!raw)fail(400,'A mark is required. Enter a whole number from 0 to 100.');
@@ -116,6 +128,6 @@ const Model = (() => {
   function example() {
     return {...JSON.parse(JSON.stringify(seed.example)),series:empty().series};
   }
-  return {people,courses,course,rowId,active,empty,example,apply,view,validateMark,editable,reviewable,reasonLimit};
+  return {people,courses,course,rowId,active,empty,example,apply,view,validateMark,weightedTotal,editable,reviewable,reasonLimit};
 })();
 if(typeof module!=='undefined')module.exports=Model;

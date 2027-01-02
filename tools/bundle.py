@@ -53,7 +53,8 @@ def render(offline=True):
         shell=shell.replace('maxlength="20" required autocapitalize="characters"','maxlength="160" required autocapitalize="none"')
     views={'index.html':embed('portal.html'),
            'management.html':embed('management.html')}
-    transport=(text('policy.js')+'\n'+text('web/offline.js')+'\n'+text('web/offline-staff.js') if offline else text('web/server.js'))
+    transport=('\n'.join(text(name) for name in ('policy.js','web/offline.js','web/offline-academic.js',
+               'web/offline-results.js','web/offline-staff.js')) if offline else text('web/server.js'))
     script='const offline='+json.dumps(offline)+';\nconst documents='+json.dumps(views).replace('<','\\u003c')+';\n'
     script+=text('web/account.js').replace('/* TRANSPORT */',transport).replace('/* AUTH */',text('web/signin.js'))
     script=script.replace('/* SESSION */',text('web/session.js'))

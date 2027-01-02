@@ -106,3 +106,10 @@
 .request-history li{border-top:1px solid var(--line);padding:15px 0}
 .request-history p{white-space:pre-wrap;margin-top:8px}
 @media(max-width:500px){#support-search label{display:grid;gap:6px}#support-search input{width:100%}}
+@media print{
+ body:has(#report-page) :is(#side,header,.dock,.report-tools,.report-controls,#messages){display:none}
+ body:has(#report-page) :is(.column,main){margin:0;padding:0}
+ body:has(#report-page),#report-page{--paper:white;--bg:white;--ink:black;--sub:#333;--link:#153478;color:black;background:white}
+ .report-scroll{overflow:visible}
+ .report-scroll tr,.report-stats .panel{break-inside:avoid}
+}

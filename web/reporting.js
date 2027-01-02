@@ -8,7 +8,9 @@ const heading=(page,sub,actions='')=>'<div class="page-title report-heading"><di
 const opening=page=>'<div id="report-page"><div class="report-content">'+heading(page,'Loading records…')+'</div><div role="status" class="report-status"></div></div>';
 const action=(id,label,primary=false,attrs='')=>'<button type="button" class="btn '+(primary?'primary':'secondary')+'" data-report="'+id+'" '+attrs+'>'+label+'</button>';
 const refresh=()=>action('refresh',icon('RefreshCw',16)+'Refresh');
-const pdf=()=>action('pdf',icon('FileText',17)+'Download PDF',true);
+const pdf=()=>parent.amsPortable.offline
+  ?action('print',icon('FileText',17)+'Print / Save PDF',true)
+  :action('pdf',icon('FileText',17)+'Download PDF',true);
 const number=n=>n==null?'—':Number(n).toFixed(2);
 const when=time=>new Date(time).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'});
 const summary=items=>'<div class="report-stats">'+items.map(([label,value,note])=>'<div class="panel"><span>'+esc(label)+'</span><strong>'+esc(value)+'</strong><small>'+esc(note)+'</small></div>').join('')+'</div>';
@@ -42,7 +44,7 @@ function reports(d){
     [['Enrolled',t.enrolled,'Active registrations'],['Reserved',t.reserved,'Awaiting approval'],['Available',t.available,'Open seats'],['Capacity',t.capacity,d.items.length+' published sections']];
   const description=performance?'Pass rate and mean mark include all released results, including failures. A pass earns grade points.':'Totals count registrations across sections. Pending requests hold seats until a decision or cancellation.';
   const values=r=>d.columns.map(([key])=>r[key]==null?'—':key==='average'?number(r[key]):key==='rate'?r[key]+'%':r[key]);
-  return heading('reports',d.scope+' · '+d.date,action('csv','Export CSV')+(parent.amsPortable.offline?'':pdf()))+toolbar+summary(stats)+
+  return heading('reports',d.scope+' · '+d.date,action('csv','Export CSV')+pdf())+toolbar+summary(stats)+
     panel(performance?'Released results by section':'Enrolment by section',pill(d.term.name),
       '<p class="report-help">'+description+'</p>'+(d.items.length?
       grid(['Course · Section','Dept',...d.columns.map(c=>c[0]==='rate'?'Pass rate':c[1])],d.items.map(r=>[course(r),esc(r.department),...values(r)]),['Total','',...values(t)]):
@@ -219,7 +221,8 @@ function mount(page,state){
   }
   root.addEventListener('click',e=>{
     const cmd=e.target.closest('[data-report]')?.dataset.report;
-    if(cmd)request(cmd);
+    if(cmd==='print')window.print();
+    else if(cmd)request(cmd);
   });
   if(page==='inbox')root.addEventListener('notice-read',()=>request());
   root.addEventListener('change',e=>{

@@ -25,7 +25,17 @@ The default launcher starts a separate, persistent classroom workspace. There is
 
 To change roles, log out from the top-right account menu and expand **Actor accounts** below the **Sign in** button. All five names are available in the standalone file. The extra practice IDs S02 and I02 remain available through the sign-in form.
 
-In **AMS-Standalone.html**, the Administrator manages fictional accounts in this browser. Each account starts with the demo password. **Change password** updates manual sign-in for that account in this browser. The five practice shortcuts stay available. The department head sees CSE instructors, offerings, confirmed registrations, result reviews, inbox messages and reports for **My sample**. Use the Python edition for administrator-assigned passwords, recovery links, PDF exports and mandatory approval.
+In **AMS-Standalone.html**, use **My sample** to see the same five role menus as the Windows portal. **Demo data → Worked example** deliberately limits the academic menus in both editions. Switch back to **My sample** to see the full set.
+
+| Account | Main pages in My sample |
+|---|---|
+| Student | Courses, registrations, Add / drop, timetable, student record and corrections, results, GPA, transcript and inbox |
+| Instructor | Classes, class lists, timetable, assessments, mark entry, returned and submitted work, reports and inbox |
+| Registrar | Academic setup, student records, corrections, registration rules, timetables, grading policy, review, publication, events, reports and inbox |
+| Administrator | Accounts and activity log |
+| Head of Department | Instructors, offerings, registrations, result approvals, reports and inbox |
+
+All roles have a dashboard, notifications and Help & support. The offline Administrator creates fictional accounts with the initial demo password. **Change password** updates manual sign-in in this browser. Use the Python edition for administrator-assigned passwords and recovery links. For offline transcripts and reports, choose **Print / Save PDF** and select a PDF destination in the browser print dialog.
 
 These editions have separate data. The HTML demo simulates identity and can be inspected or changed by anyone with the file. Use the Python application for server-side role enforcement. Keep the same browser, filename and location during the standalone rehearsal. If browser storage is unavailable, leave the tab open while changing users. Private browsing and file storage policies can clear sample data.
 
@@ -53,7 +63,7 @@ The application uses bcrypt 5.0.0. An installed bcrypt library can be used. The 
 
 ## Manage accounts and departments
 
-All five portals share the sidebar, top bar, search and mobile navigation. The Administrator sidebar lists **Dashboard**, **Accounts** and **Activity log**. The Head of Department sidebar lists **Dashboard**, **Instructors**, **Course offerings**, **Registrations** and **Result approvals**. Press `/` or `Ctrl+K` to search. On the Administrator dashboard, select a role in the chart to filter the directory. On a department dashboard, select an instructor or course to view its details, or use the seat chart to filter offerings.
+All five portals share the sidebar, top bar, search and mobile navigation. The Administrator sidebar lists **Dashboard**, **Accounts** and **Activity log**. The Head of Department sidebar lists **Dashboard**, **Inbox**, **Instructors**, **Course offerings**, **Registrations**, **Result approvals** and **Reports**. Press `/` or `Ctrl+K` to search. On the Administrator dashboard, select a role in the chart to filter the directory. On a department dashboard, select an instructor or course to view its details, or use the seat chart to filter offerings.
 
 | Sign in as | What to try in the Python edition |
 |---|---|
@@ -68,7 +78,7 @@ All five portals share the sidebar, top bar, search and mobile navigation. The A
 
 ## Phase 10 walkthrough
 
-Use **Start_Windows.bat** and **Demo data → My sample**. These shared records use the Python edition. The Worked example and standalone HTML continue to demonstrate the original registration, marking and publication workflow.
+Choose **Demo data → My sample** in either edition. When running offline, keep all account changes in one browser profile and use the same file.
 
 1. Sign in as Meron Abebe (Registrar). Under **Academic setup**, review Departments and Programmes. Add a course such as CS401 under CSE with four credits. Leave the prerequisite empty for this rehearsal.
 2. Under **Terms & windows**, add a term with its academic year, start and end dates and a registration window that includes today. Registration dates include both days in Addis Ababa. Only one term can be active. You can switch back without deleting results.
@@ -92,8 +102,8 @@ The sample courses start with three illustrative credits. Prerequisite checks us
 
 In **My sample**, sign in as a student and open **Add / drop**. Use **Add courses** to select one or more available courses. Confirm the registration or request approval. To release a confirmed seat, choose **Drop → Confirm drop**. A submitted mark locks the registration.
 
-- In **AMS-Standalone.html**, direct registration is enabled and unassessed courses can be dropped throughout the practice term. The portal updates seat counts, credits, class lists and department records after a change.
-- In the Windows edition, the **Registrar** sets the deadline in **Registration rules → Edit rules**. A blank deadline disables drops. The course row explains why a drop is locked.
+- In **AMS-Standalone.html**, the initial practice term allows direct registration and drops of unassessed courses until the Registrar configures the rules. The portal updates seat counts, credits, class lists and department records after a change.
+- In either edition, the **Registrar** sets the deadline in **Registration rules → Edit rules**. A blank deadline disables drops. The course row explains why a drop is locked.
 
 ## Phase 11 walkthrough
 
@@ -112,7 +122,7 @@ Start **Start_Windows.bat** and select **Demo data → My sample**. Use the orig
 - Additions must be inside the registration window and on or before the add/drop deadline if set. Drops are available from registration opening through the deadline. Dates include the final day in Addis Ababa (UTC+3). Weekly sessions cannot overlap within the term for a room, instructor or student. Adjacent sessions are allowed.
 - Use **Add courses** to reach a minimum load in one request. The minimum counts confirmed credits plus the proposed additions. The maximum also counts other pending credits. Dropping cannot reduce the confirmed load below the minimum. A recorded prior pass applies across terms. The application does not infer one from an unconfirmed grade scale.
 - Each department in a request reviews its own classes. All must approve before any course in that request appears on a roster. A department needs an active head for new requests. The five-account sample covers CSE. An Administrator can assign staff to other departments. Approval checks eligibility again and respects the date of the original application. Students can cancel a pending request after the deadline.
-- These settings are for fictional records pending academic policy approval. Decisions appear inside the portal. Registration is immediate in the standalone file and Worked example.
+- These settings are for fictional records pending academic policy approval. Decisions appear inside the portal. Registration is immediate in the Worked example. My sample supports registration requests in both editions.
 
 ## Phase 12 walkthrough
 
@@ -135,7 +145,7 @@ Use **Start_Windows.bat → Actor accounts → Demo data → My sample**. The in
 
 ## Phase 13 walkthrough
 
-Use **Start_Windows.bat** and **Demo data → My sample**. The standalone department dashboard includes browser-local notifications and CSV reports for My sample. Continue with a result published in the [Phase 12 walkthrough](#phase-12-walkthrough). To demonstrate a failure, register the student for CSE220 as well, submit 35 under the default grading policy, approve it as department head and publish it as Registrar.
+Use **Start_Windows.bat** and **Demo data → My sample**. The same report pages are available offline with browser-local notifications, CSV reports and browser printing. Continue with a result published in the [Phase 12 walkthrough](#phase-12-walkthrough). To demonstrate a failure, register the student for CSE220 as well, submit 35 under the default grading policy, approve it as department head and publish it as Registrar.
 
 | Sign in as | Open | What to check |
 |---|---|---|
@@ -168,7 +178,7 @@ Use a fresh My sample with the default single mark. Department approval is optio
 3. **Meron Abebe · R01** opens Review queue and returns the submission with “Please check the laboratory total.”
 4. **I01** opens Returned, reviews the feedback, corrects the mark to 82 and resubmits.
 5. **Abel Girma · H01** opens Result approvals, checks v4 and approves with a note.
-6. **R01** reviews the corrected mark on v4 and publishes. Event history should show five accepted changes. The department decision appears in Assessment history for v4 in the Python edition. Offline, the Registrar sees the review note before publication.
+6. **R01** reviews the corrected mark on v4 and publishes. Event history should show five accepted changes. The department decision appears in Assessment history when H01 reviewed the submission.
 7. **S01** sees 82/100 in My results. In private mode, **Dawit Alemu · S02** sees no result for that record and qualifies for CSE310. **Elias Tadesse · I02** sees only CSE310.
 
 Use the top-right account menu to log out between steps. **Profile** and **Change password** each open on their own in the main content area. Use **Back to portal** to resume an unfinished form or return to the previous list.
@@ -231,6 +241,7 @@ python test_conflicts.py
 python test_storage.py
 python test_sessions.py
 python test_offline_staff.py
+python test_sidebar.py
 python test_migration.py
 python test_management.py
 python test_actors.py

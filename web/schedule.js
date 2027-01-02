@@ -82,7 +82,7 @@ function addDropPage(v){
     const action=reason?pill('Locked','gray'):regButton('drop','Drop','btn secondary',r.offering);
     return regLine(c.title,classLabel(c)+' · '+c.credits+' credits'+(reason?' · '+reason:''),action,'','BookOpen');
   }).join('');
-  return head+panel('Confirmed courses',s.practice?link('go:registrations','My registrations'):link('go:timetable','My timetable'),active||'<p class="reg-intro">No confirmed courses this term.</p>','reg-panel')+
+  return head+panel('Confirmed courses',link('go:timetable','My timetable'),active||'<p class="reg-intro">No confirmed courses this term.</p>','reg-panel')+
     panel('Requests and decisions','',planRows(s,true),'reg-panel')+panel('Term rules','',ruleDetails(s),'reg-panel');
 }
 function schedulingAction(op,id){

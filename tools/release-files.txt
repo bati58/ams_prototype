@@ -48,6 +48,7 @@ test_layout.py
 test_management.py
 test_migration.py
 test_offline_staff.py
+test_sidebar.py
 test_portal.py
 test_security.py
 test_sessions.py
@@ -76,6 +77,8 @@ web/login.css
 web/management.css
 web/management.js
 web/offline.js
+web/offline-academic.js
+web/offline-results.js
 web/offline-staff.js
 web/portal-ui.js
 web/saves.js
