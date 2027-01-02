@@ -22,8 +22,8 @@
 .report-scroll{overflow:auto;border-radius:0 0 var(--radius) var(--radius)}
 .report-scroll table{width:100%;border-collapse:collapse;font-size:14px}
 .report-scroll td,.report-scroll th{padding:14px 12px;border-top:1px solid var(--line);text-align:center;white-space:nowrap}
-.report-scroll tr>:first-child{text-align:left;padding-left:22px;min-width:170px;max-width:360px;white-space:normal}
-.report-scroll tr>:last-child{padding-right:22px}
+.report-scroll tr>:where(:first-child){text-align:left;padding-left:22px;min-width:170px;max-width:360px;white-space:normal}
+.report-scroll tr>:where(:last-child){padding-right:22px}
 .report-scroll th{font-weight:500}
 .report-scroll small{display:block;margin-top:4px;line-height:1.5;font-size:13px}
 .report-scroll thead th{color:var(--sub);font-size:13px;background:var(--bg);font-weight:600}
@@ -46,32 +46,35 @@
  .report-controls label{width:100%}
  .report-controls select{flex:1}
  .panel .report-help{padding:0 14px 16px}
- .report-scroll tr>:first-child{min-width:130px;padding-left:14px}
+ .report-scroll tr>:where(:first-child){min-width:130px;padding-left:14px}
  .report-scroll td,.report-scroll th{padding:12px 10px}
 }
 
-/* Keep each section and all its metrics together on smaller screens. */
+/* The available table width also changes when the sidebar opens on tablets. */
+.report-scroll{container-type:inline-size}
 .report-label{display:none}
-@media(max-width:940px){
- .report-scroll .section-report,.section-report :is(tbody,tfoot){display:block}
- .section-report thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
- .section-report :is(tbody,tfoot) tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border-top:1px solid var(--line);padding:16px}
- .section-report :is(tbody,tfoot) tr :is(th,td){border:none;padding:0;text-align:left;max-width:none;white-space:normal;min-width:0}
- .section-report :is(tbody,tfoot) th{grid-column:1/-1}
- .section-report td:empty{display:none}
- .section-report td{font-weight:600}
- .section-report .report-label{display:block;color:var(--sub);font-size:12px;font-weight:500}
- .section-report tfoot{background:var(--soft)}
+@container (max-width:910px){
+ .report-scroll table,.report-scroll :is(tbody,tfoot){display:block}
+ .report-scroll thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+ .report-scroll :is(tbody,tfoot) tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;border-top:1px solid var(--line);padding:16px}
+ .report-scroll :is(tbody,tfoot) tr>:is(th,td){border:none;padding:0;text-align:left;max-width:none;white-space:normal;min-width:0}
+ .report-scroll :is(tbody,tfoot) th{grid-column:1/-1}
+ .report-scroll td:empty{display:none}
+ .report-scroll td{font-weight:600}
+ .report-scroll .report-label{display:block;color:var(--sub);font-size:12px;font-weight:500}
+ .report-scroll tfoot{background:var(--soft)}
 }
-@media(min-width:520px) and (max-width:940px){
- .section-report :is(tbody,tfoot) tr{grid-template-columns:repeat(4,minmax(0,1fr))}
+@container (max-width:490px){
+ .section-report :is(tbody,tfoot) tr{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
 /* The sticky header anchors the panel, even at phone widths. */
 #notification-toggle{position:relative}
 #notification-toggle[aria-expanded=true]{background:var(--soft);color:var(--link)}
 .notification-count{position:absolute;right:-1px;top:1px;min-width:18px;padding:0 4px;border-radius:12px;background:#ba233e;color:white;font:700 11px/18px Inter,sans-serif;box-shadow:0 0 0 2px var(--paper)}
-#notifications{position:absolute;top:calc(100% + 6px);right:0;width:min(400px,100%);max-height:calc(100dvh - 114px);overflow:auto;overscroll-behavior:contain;background:var(--paper);border:1px solid var(--line);box-shadow:0 14px 40px #08152e26;border-radius:15px;overflow-wrap:anywhere;font-size:14px}
+#notifications{position:absolute;top:calc(100% + 6px);right:0;width:min(400px,100%);
+ max-height:calc(100dvh - var(--inset) - 100% - var(--dock-height,0px) - 16px);
+ overflow:auto;overscroll-behavior:contain;scroll-padding-bottom:48px;background:var(--paper);border:1px solid var(--line);box-shadow:0 14px 40px #08152e26;border-radius:15px;overflow-wrap:anywhere;font-size:14px}
 .notification-top,.notification-list article div{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}
 .notification-top{padding:6px 17px;min-height:55px}
 .notification-top h2{font-size:16px}
@@ -85,7 +88,6 @@
 .notification-note{color:var(--danger)}
 #notifications .notification-all{position:sticky;bottom:0;width:100%;justify-content:center;background:var(--paper);border-radius:0}
 #notifications .notification-all:hover{background:var(--soft)}
-@media(max-width:420px){header .iconbtn{width:33px}.head-left strong{font-size:12px}}
 
 #support-page{min-width:0;overflow-wrap:anywhere}
 #support-page[aria-busy=true] .report-content{opacity:.7;pointer-events:none}

@@ -68,12 +68,11 @@ select:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
  .directory-title{gap:10px}
  .directory-title p{font-size:13px}
  .directory .list-tools .search-field{flex:1 1 100%;max-width:none}
- .directory .list-tools select{flex:1 1 35%;font-size:13px}
- .directory .list-tools .iconbtn{width:36px}
+ .directory .list-tools select{flex:1 1 140px}
+ .directory #role-filter{flex:2 1 210px}
  .directory tr{padding:10px 15px}
  .overview-row{align-items:flex-start;gap:10px}
  .overview-row:has(.row-actions){flex-wrap:wrap}
  .overview-row .row-actions{width:100%;justify-content:space-between}
- #fields label input,#fields label select{font-size:16px}
  #pagination{padding:12px}
 }

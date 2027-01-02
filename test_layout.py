@@ -7,12 +7,45 @@ from playwright.sync_api import sync_playwright
 from verify import running
 from qa import TEST_PASSWORD
 
+# Exercise the mobile navigation and forms before switching to the worked
+# example, which omits several of these modules.
+phone_pages={
+    'S01':('courses','.refine','#list-order'),
+    'I01':('assessments','[data-act="components:CSE210"]','#registry-form input, #score-form input'),
+    'R01':('students',None,'#student-search'),
+    'A01':('accounts',None,'#role-filter'),
+    'H01':('offerings',None,'#filter'),
+}
+
+def phone_check(page,frame,actor):
+    module,action,field=phone_pages[actor]
+    page.set_viewport_size(dict(width=320,height=568))
+    frame.locator('header [data-act=drawer]').tap()
+    drawer=frame.locator('#navigation')
+    assert drawer.locator('[data-act=refresh]:visible').count()==1
+    drawer.locator('[data-act="go:'+module+'"]').tap()
+    if action:
+        frame.locator('main '+action).first.tap()
+    frame.locator(field).first.wait_for()
+    for width,height in ((320,568),(568,320),(768,1024)):
+        page.set_viewport_size(dict(width=width,height=height))
+        assert frame.locator('html').evaluate('e=>e.scrollWidth<=e.clientWidth+1'),(actor,width)
+        assert frame.locator('header strong').evaluate('e=>e.scrollWidth<=e.clientWidth+1'),(actor,width)
+        assert frame.locator('main :is(input,select,textarea):visible').evaluate_all(
+            'fields=>fields.every(e=>parseFloat(getComputedStyle(e).fontSize)>=16)'),(actor,width)
+    page.set_viewport_size(dict(width=390,height=844))
+    frame.locator('.dock [data-act="go:dashboard"]').tap()
+    frame.locator('.hero').wait_for()
+    page.set_viewport_size(dict(width=820,height=360))
+    assert frame.locator('.bar-context:visible,.hero-context:visible').count()==1,actor
+    page.set_viewport_size(dict(width=1440,height=950))
+
 with TemporaryDirectory() as db, running(Path(db)) as url, sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH') or shutil.which('chromium'))
     errors=[]
     total=0
     for actor,count in [('S01',5),('S02',5),('I01',7),('I02',7),('R01',6),('A01',3),('H01',7),('H02',7)]:
-        page=browser.new_page(reduced_motion='reduce',viewport={'width':1440,'height':950})
+        page=browser.new_page(reduced_motion='reduce',has_touch=actor in phone_pages,viewport={'width':1440,'height':950})
         page.on('pageerror',lambda err:errors.append(str(err)[:180]))
         page.goto(url)
         page.fill('#user-id',actor)
@@ -20,6 +53,9 @@ with TemporaryDirectory() as db, running(Path(db)) as url, sync_playwright() as 
         page.click('#submit-login')
         frame=page.frame_locator('#portal')
         frame.locator('.hero').wait_for()
+        if actor in phone_pages:
+            phone_check(page,frame,actor)
+            print('PASS',actor,'touch navigation, form sizing and rotation',flush=True)
         if actor[0] in ('S','R','I'):
             extra={'S':6,'I':4,'R':8}[actor[0]]
             assert frame.locator('#side nav [data-act]').count()==count+extra

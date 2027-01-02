@@ -147,7 +147,7 @@ function taskPage(v){
     <div class="task-footer">${link('go:dashboard','See dashboard')}<small>${preferred?'My tasks opens first for '+actor+'. Select “Opens first” to restore Dashboard.':'Dashboard opens first for '+actor+'.'}</small></div>`;
 }
 function findDialog(){
- showPage('Search this portal',`<div class="search-field">${icon('Search',20)}<input aria-label="Search pages and records" id="jump-query" type="search" placeholder="${role()==='Student'?'Find a course or page':'Find a student, course or page'}" autocomplete="off"></div>
+ showPage('Search this portal',`<div class="search-field">${icon('Search',20)}<input aria-label="Search pages and records" id="jump-query" type="search" placeholder="${role()==='Student'?'Find a course or page':'Student, course or page'}" autocomplete="off"></div>
  <small class="find-hint">${actor} · ${role()} portal</small><div id="found"></div>`,'','finder');
  updateSearch('');
 }
@@ -172,6 +172,7 @@ function deskMenu(v){
  }
  if(v&&role()==='Registrar')counts.review=v.rows.filter(r=>Model.reviewable(r)&&(!r.submissions||r.departmentApproved)).length;
  const utilities=SupportUI.link(page)+
+   button('refresh',icon('RefreshCw',18)+'<span>Refresh records</span>','nav-btn drawer-refresh')+
    button('dataset',icon('FlaskConical',18)+'<span>Demo data</span>','nav-btn','aria-label="Demo data"');
  const groups=Workspace.groups(role());
  if(practiceRegistration())groups[1]=[...groups[1],'adddrop'];

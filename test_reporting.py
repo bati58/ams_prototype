@@ -241,8 +241,11 @@ def browser_flow(url,out=None):
             for width in (320,390,768,1024,1360):
                 p.set_viewport_size(dict(width=width,height=960))
                 assert f.locator('html').evaluate('e=>e.scrollWidth<=e.clientWidth+1'),(name,width)
-                if width<940:
-                    assert f.locator('.section-report').evaluate_all('tables=>tables.every(t=>t.scrollWidth<=t.parentElement.clientWidth+1)')
+                assert f.locator('.report-scroll').evaluate_all(
+                    'tables=>tables.every(t=>t.scrollWidth<=t.clientWidth+1)'),(name,width)
+                if width<=390:
+                    assert f.locator('.report-scroll td:not(:empty)').evaluate_all(
+                        'cells=>cells.every(td=>td.querySelector(".report-label").offsetWidth>0)'),(name,width)
                 if name and out and width in (390,1360):
                     p.mouse.move(0,0)
                     p.wait_for_timeout(120)
@@ -253,7 +256,17 @@ def browser_flow(url,out=None):
         expect(f.locator('#report-page')).to_contain_text('Cumulative GPA')
         fits('Transcript')
         download_file('pdf','.pdf')
-        go('inbox')
+        # Check the populated menu while rotating the phone. Its last action
+        # must stay entirely above quick navigation, including the tap target.
+        p.set_viewport_size(dict(width=320,height=568))
+        f.locator('#notification-toggle').click()
+        f.locator('.notification-list article').first.wait_for()
+        all_notices=f.locator('#notifications .notification-all')
+        for width,height in ((320,568),(568,320)):
+            p.set_viewport_size(dict(width=width,height=height))
+            box=all_notices.bounding_box()
+            assert box['y']+box['height']<=f.locator('.dock').bounding_box()['y'],(width,box)
+        all_notices.click()
         expect(f.locator('.report-message.is-new')).to_have_count(3)
         fits('Inbox')
         check_inbox()

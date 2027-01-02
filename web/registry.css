@@ -39,9 +39,9 @@
 .class-meter{display:block;max-width:104px;height:9px;accent-color:var(--action)}
 @media(max-width:740px){
  :is(#registry-form,#score-form){grid-template-columns:minmax(0,1fr);gap:15px}
- :is(#registry-form,#score-form) :is(input,select,textarea){font-size:16px}
  .reg-tab{font-size:13px;padding:8px 10px;flex-basis:40%}
  .reg-line,.reg-intro,.reg-search,.reg-panel .reg-info{padding:14px 16px}
+ .reg-search input::placeholder{font-size:13px}
  .reg-controls{gap:7px}
  .reg-controls .btn,.reg-panel .panel-head .btn{font-size:13px;padding-inline:12px}
  .reg-info .pair{flex-wrap:wrap;gap:6px}

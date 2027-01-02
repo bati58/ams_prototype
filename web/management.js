@@ -409,7 +409,7 @@ function refresh(){
 }
 function find(){
   showPage('Search this portal',`<div class="search-field">${icon('Search',20)}
-    <input type="search" id="jump-query" aria-label="Search pages and records" placeholder="${admin?'Find an account or page':'Find an instructor, course or page'}"></div>
+    <input type="search" id="jump-query" aria-label="Search pages and records" placeholder="${admin?'Find an account or page':'Instructor, course or page'}"></div>
     <small class="find-hint">${esc(me.id)} · ${esc(me.role)} portal</small><div id="found"></div>`,'',null,'finder');
   results('');
 }
